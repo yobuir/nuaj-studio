@@ -2,8 +2,8 @@
   "showPlaceholders": true,
   "brand": {
     "name": "Nuaj Studio",
-    "artist": "Stephanie Onuaja",
-    "tagline": "Textile art studio",
+    "artist": "Stephanie Onuaja Onyenezi",
+    "tagline": "Textile Art Studio",
     "byline": "By Stephanie Onuaja",
     "location": "United States",
     "email": "hello@example.com",
@@ -24,9 +24,9 @@
   },
   "seo": {
     "siteUrl": "",
-    "title": "Nuaj Studio — Handmade Textile Art & Custom Commissions",
+    "title": "NUAJ Textile Art Studio — Stitching beauty, one piece at a time",
     "titleTemplate": "%s — Nuaj Studio",
-    "description": "Nuaj Studio is the textile art practice of Stephanie Onuaja: mixed-media pieces cut, composed and stitched by hand from lace, aso-oke and beads. Custom textile art commissions for homes, hotels, offices and public spaces.",
+    "description": "NUAJ is a textile art studio by Stephanie Onuaja Onyenezi, shaping fabrics into multidimensional art: commissioned tapestries made from fabrics that are meaningful to you, and wearable pieces designed to stand out.",
     "keywords": [
       "textile art",
       "custom textile art",
@@ -72,19 +72,20 @@
     }
   ],
   "cta": {
-    "label": "Start a commission",
+    "label": "Start your commission",
     "href": "/commission"
   },
   "hero": {
-    "kicker": "Textile art studio",
+    "variant": "cloth",
+    "kicker": "NUAJ | Textile Art Studio",
     "headline": [
-      "Fabric that",
-      "holds your",
-      "story."
+      "Stitching beauty,",
+      "one piece",
+      "at a time."
     ],
-    "intro": "I cut, compose and stitch lace, aso-oke and beads into textile art — made by hand, for the spaces and people it belongs to.",
+    "intro": "NUAJ is a textile art studio shaping fabrics into multidimensional art — layered shapes, textures and patterns, stitched by hand.",
     "primaryCta": {
-      "label": "Start a commission",
+      "label": "Start your commission",
       "href": "/commission"
     },
     "secondaryCta": {
@@ -133,10 +134,10 @@
   "manifesto": {
     "index": "(02)",
     "label": "The studio",
-    "statement": "I take lace, aso-oke and beads — cloth that already carries meaning — and *cut, compose and stitch* them into pieces made for one place, and for the people who live with it.",
-    "aside": "Nuaj is the textile practice of Stephanie Onuaja. Every piece starts by hand, at the cutting table, and is finished by hand — one strip, one bead, one stitch at a time.",
+    "statement": "NUAJ is a textile art studio shaping fabrics into *multidimensional art.* Our vision is to stitch beauty, one piece at a time.",
+    "aside": "Our approach is to transform fabrics into layered shapes, textures and patterns. Our first work is a patchwork tapestry pieced together from the wedding attire of a couple and their families, stitching many life stories into one piece.",
     "link": {
-      "label": "About Stephanie",
+      "label": "About the studio",
       "href": "/about"
     },
     "question": "Where does a story begin?",
@@ -149,7 +150,7 @@
       {
         "number": "01",
         "title": "Textile design",
-        "text": "Original surfaces built from lace, aso-oke and beads — cut into strips, layered and stitched into new cloth.",
+        "text": "Fabrics transformed into layered shapes, textures and patterns — cut, composed and stitched into new surfaces.",
         "image": "/images/site/disciplines/items/0/image.jpg",
         "alt": "Cobalt lace scattered with sequins and silver thread",
         "link": {
@@ -160,7 +161,7 @@
       {
         "number": "02",
         "title": "Wearables",
-        "text": "I design and sew clothing in colour and pattern reminiscent of my origins — garments made from my own textiles.",
+        "text": "Wearable pieces designed from new fabrics — made to stand out in a crowd.",
         "image": "/images/site/disciplines/items/1/image.jpg",
         "alt": "Collage from Stephanie's sketchbook: a dress she designed and sewed from African-print fabrics, with handwritten notes",
         "link": {
@@ -172,7 +173,7 @@
       {
         "number": "03",
         "title": "Commissions",
-        "text": "Wall pieces and installations for homes, hotels, offices and public spaces — designed around your story and your room.",
+        "text": "Tapestries for display, made from fabrics that are meaningful to you — pieces that memorialize your story.",
         "image": "/images/site/disciplines/items/2/image.jpg",
         "alt": "Finished mosaic of cobalt lace strips over gold aso-oke",
         "link": {
@@ -228,30 +229,34 @@
       "that needs",
       "a story?"
     ],
-    "text": "Custom textile art for your home, hotel, office or public space — made from your idea, and sometimes from your own fabric.",
+    "text": "Commission your own art piece made from fabrics that are meaningful to you. Let's partner to create an art piece that memorializes your story.",
     "steps": [
       {
-        "title": "Tell me your idea",
-        "text": "Share what you have in mind and any fabrics you'd like to use."
+        "title": "Inquiry",
+        "text": "Tell me your idea. Share what you have in mind and pictures of any fabrics you'd like to use."
       },
       {
-        "title": "I send a quote",
-        "text": "You'll get a design idea, a price, and a timeline."
+        "title": "Consultation",
+        "text": "We'll discuss the story of your fabrics and determine size, timeline, and budget."
       },
       {
-        "title": "I make your piece",
-        "text": "I'll keep you updated, then deliver it to you."
+        "title": "Design",
+        "text": "You'll get a design concept, timeline, and a quote."
+      },
+      {
+        "title": "Fabrication",
+        "text": "Once the design is approved, we craft your unique piece. I'll keep you updated, then deliver it to you."
       }
     ],
     "cta": {
-      "label": "Start a commission",
+      "label": "Start your commission",
       "href": "/commission"
     },
     "question": "Where does your piece begin?",
     "note": "your own fabric is welcome"
   },
   "footer": {
-    "headline": "Let's make something that holds your story.",
+    "headline": "Let's stitch your story into something beautiful.",
     "newsletter": {
       "title": "Studio letters",
       "text": "New work, wearables news and the occasional look at the cutting table.",

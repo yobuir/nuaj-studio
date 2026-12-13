@@ -24,7 +24,7 @@
   list-style: none;
   padding: var(--sp-6) 0 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); /* 4 steps on wide screens */
   gap: var(--sp-6);
   border-top: 1px dashed rgb(242 238 230 / 0.4);
 }

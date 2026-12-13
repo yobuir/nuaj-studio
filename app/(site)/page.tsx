@@ -11,7 +11,7 @@ import journal from "@/content/journal.json";
 import { visible } from "@/lib/content";
 import { getPosts, getProjects } from "@/lib/cms";
 import { homeJsonLd } from "@/lib/seo";
-import Hero from "@/components/sections/Hero";
+import HeroSwitch, { type HeroVariant } from "@/components/sections/hero/HeroSwitch";
 import Manifesto from "@/components/sections/Manifesto";
 import Disciplines from "@/components/sections/Disciplines";
 import Process from "@/components/sections/Process";
@@ -29,7 +29,23 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd(projects)).replace(/</g, "\\u003c") }}
       />
-      <Hero content={site.hero} location={site.brand.location} />
+      <HeroSwitch
+        variant={(site.hero.variant as HeroVariant) || "cloth"}
+        content={site.hero}
+        location={site.brand.location}
+        slides={[
+          ...site.process.steps.map((s) => ({ image: s.image, alt: s.alt, caption: s.title })),
+          { image: site.process.finalImage, alt: site.hero.image.alt, caption: "The finished piece" },
+        ]}
+        patchImages={[
+          site.hero.image.desktop,
+          ...site.process.steps.map((s) => s.image),
+          // fabric photos only (the dress collage's red/white clashes in the patchwork)
+          site.disciplines.items[0].image,
+          site.disciplines.items[2].image,
+          site.process.finalImage,
+        ]}
+      />
       <Manifesto content={site.manifesto} />
       <Disciplines content={site.disciplines} />
       <Process content={site.process} />

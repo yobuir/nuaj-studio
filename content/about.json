@@ -1,17 +1,17 @@
 {
   "seo": {
-    "title": "About Stephanie Onuaja",
-    "description": "Stephanie Onuaja is the textile artist behind Nuaj Studio. Trained in architecture, she cuts, composes and stitches lace, aso-oke and beads into handmade textile art and commissions."
+    "title": "About NUAJ & Stephanie Onuaja Onyenezi",
+    "description": "NUAJ is a textile art studio shaping fabrics into multidimensional art. Founder Stephanie Onuaja Onyenezi was raised between Lagos and São Paulo, with a background in architecture and city and regional planning."
   },
   "hero": {
     "label": "About",
     "question": "Where does inspiration begin?",
     "name": [
       "Stephanie",
-      "Onuaja"
+      "Onuaja Onyenezi"
     ],
-    "role": "Textile artist & founder of Nuaj Studio",
-    "intro": "I'm a textile artist with a background in architecture. I cut, compose and stitch lace, aso-oke and beads into pieces that hold a story — made by hand, for the places and people they belong to.",
+    "role": "Founder, NUAJ Textile Art Studio",
+    "intro": "NUAJ is a textile art studio shaping fabrics into multidimensional art. Our vision is to stitch beauty, one piece at a time.",
     "portrait": {
       "mask": "/images/about/hero/portrait/mask.png",
       "fill": "/images/about/hero/portrait/fill.jpg",
@@ -22,15 +22,16 @@
   "story": {
     "index": "(01)",
     "label": "Story",
-    "question": "How did cloth become the work?",
+    "question": "How does a story become cloth?",
     "title": [
-      "From buildings",
-      "to cloth"
+      "Two cities,",
+      "one thread"
     ],
     "paragraphs": [
-      "I trained and worked in architecture. Like a building, clothing is a basic human need — it protects us and it shapes how we live. Fashion and architecture share the same principles: form and function, structure and materiality.",
-      "Fashion has always been a source of inspiration for me, and an avenue for self-expression — an extension of my personality and a representation of my story. Through trial and error, I designed and sewed clothing for myself and for friends, experimenting with colour and patterns reminiscent of my origins.",
-      "Nuaj grew from that: a studio where cloth that already carries meaning is cut, composed and stitched into something new."
+      "Raised between Lagos, Nigeria, and São Paulo, Brazil, Stephanie grew up surrounded by the color and rhythm of two vibrant cities.",
+      "Her background in architecture and city and regional planning shapes her eye for structure, pattern and color — and how she composes and constructs each textile artwork.",
+      "Our approach is to transform fabrics into layered shapes, textures and patterns. Our first work is a patchwork tapestry pieced together from the wedding attire of a couple and their families, stitching many life stories into one piece.",
+      "Along with tapestries for display, we design wearable pieces from new fabrics, designed to stand out in a crowd."
     ],
     "quote": "Fashion is self-expression. It is who I am, how I feel, and who I want to be.",
     "quoteCaption": "From my sketchbook",
@@ -43,20 +44,20 @@
     "question": "What shapes the work?",
     "items": [
       {
-        "title": "Architecture",
-        "text": "Form, structure and materiality. A piece is planned the way a building is: on a grid, layer by layer, until it holds together.",
+        "title": "Two cities",
+        "text": "Lagos and São Paulo — the color and rhythm of two vibrant cities, carried into every palette.",
         "image": "/images/about/influences/items/0/image.jpg",
         "alt": "Hands arranging lace strips and leaves into a composition"
       },
       {
-        "title": "Heritage",
-        "text": "Aso-oke, lace and prints reminiscent of my origins — cloth that already carries celebration and memory.",
+        "title": "Architecture & planning",
+        "text": "A background in architecture and city and regional planning: an eye for structure, pattern and color in how each piece is composed and constructed.",
         "image": "/images/about/influences/items/1/image.jpg",
         "alt": "Mint and gold guipure lace"
       },
       {
-        "title": "Music, dance & words",
-        "text": "Music transcends language, time and place. When I sing, dance or write, I'm drawn back to my centre — and that rhythm ends up in the cloth.",
+        "title": "Stories in fabric",
+        "text": "Fabrics that already hold memories — like the wedding attire of a couple and their families — pieced together into one story.",
         "image": "/images/about/influences/items/2/image.jpg",
         "alt": "Sequins and cobalt lace catching the light"
       }
@@ -65,19 +66,19 @@
   "principles": {
     "index": "(03)",
     "label": "How I work",
-    "question": "What does every piece promise?",
+    "question": "What guides every piece?",
     "items": [
       {
-        "title": "Made by hand",
-        "text": "Every cut, every bead, every stitch."
+        "title": "Stitching beauty",
+        "text": "One piece at a time — every cut, layer and stitch made by hand."
       },
       {
-        "title": "Made for one place",
-        "text": "Designed around your room, your light and your story."
+        "title": "Your story, in fabric",
+        "text": "Pieces made from fabrics that are meaningful to you, so the art memorializes your story."
       },
       {
-        "title": "Made to last",
-        "text": "Finished, backed and labelled — then wrapped by hand for delivery."
+        "title": "Created to do good works",
+        "text": "Ephesians 2:10"
       }
     ]
   },
@@ -116,11 +117,11 @@
   },
   "cta": {
     "title": [
-      "Have a space",
-      "that needs a story?"
+      "Have a story",
+      "worth stitching?"
     ],
     "primary": {
-      "label": "Start a commission",
+      "label": "Explore commissions",
       "href": "/commission"
     },
     "secondary": {

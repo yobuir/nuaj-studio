@@ -1,0 +1,134 @@
+.hero {
+  --stitch: 0; /* 0 → 1 as the seams are sewn */
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  padding: calc(var(--header-h) + var(--sp-3)) var(--gutter) var(--sp-8);
+  background: var(--c-night);
+  overflow: hidden;
+}
+
+/* 6 × 4 patchwork; the text patch takes the 4×2 middle */
+.grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1.7fr) minmax(0, 1fr); /* roomy middle for the text */
+  grid-auto-flow: dense;
+  gap: 10px;
+}
+
+.patch {
+  position: relative;
+  --lift: 0;
+  background-color: var(--c-ink);
+  background-repeat: no-repeat;
+  box-shadow: 0 calc(6px + var(--lift) * 18px) calc(14px + var(--lift) * 30px) -10px rgb(0 0 0 / 0.55);
+  transform-origin: center;
+  translate: 0 calc(var(--lift) * -8px);
+  scale: calc(1 + var(--lift) * 0.04);
+  transition: translate 0.4s var(--ease-out), scale 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  will-change: transform;
+}
+/* running stitch around each patch, drawn in as --stitch goes to 1 */
+.patch::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgb(242 238 230 / 0.6);
+  clip-path: inset(0 calc((1 - var(--stitch)) * 100%) 0 0);
+  pointer-events: none;
+}
+/* a gentle wash so every fabric sits in the same family of colour */
+.patch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgb(15 23 54 / 0.05), rgb(15 23 54 / 0.35));
+}
+
+.center {
+  grid-column: 2 / span 4;
+  grid-row: 2 / span 2;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--sp-5);
+  padding: clamp(1.25rem, 3vw, 3rem) clamp(1.25rem, 4vw, 4rem);
+  background: var(--c-ivory);
+  color: var(--c-ink);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+.center::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgb(21 22 28 / 0.35);
+  clip-path: inset(0 calc((1 - var(--stitch)) * 100%) 0 0);
+  pointer-events: none;
+}
+.kicker {
+  color: var(--c-ink-soft);
+}
+.title {
+  font-size: clamp(2.4rem, min(5.2vw, 8.5svh), 6.6rem);
+  line-height: 0.9;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+}
+.title > span:nth-child(2) {
+  padding-left: 0.8em;
+}
+.title > span:nth-child(3) {
+  font-style: italic;
+  color: var(--c-cobalt);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-5);
+  position: relative;
+  z-index: 1;
+}
+.textLink {
+  font-size: var(--fs-small);
+  padding-block: 0.5em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+}
+
+.intro {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: var(--sp-4);
+  color: rgb(242 238 230 / 0.8);
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+:global(html.js) .hero [data-fade] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Phones: 3 × 6, text patch across the middle two rows */
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 1.9fr)) repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .center {
+    grid-column: 1 / -1;
+    grid-row: 3 / span 2;
+  }
+  .patch:nth-child(n + 14) {
+    display: none; /* 12 fabric patches fill the 3×6 grid around the text */
+  }
+  .intro {
+    display: none;
+  }
+}

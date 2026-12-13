@@ -1,0 +1,29 @@
+.bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 60;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.4rem 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgb(21 22 28 / 0.88);
+  color: var(--c-ivory);
+  font-size: var(--fs-small);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.6);
+}
+.bar span {
+  margin-right: 0.4rem;
+  opacity: 0.7;
+}
+.bar a {
+  padding: 0.55em 1em;
+  border-radius: 999px;
+}
+.bar a[aria-current="page"] {
+  background: var(--c-ivory);
+  color: var(--c-ink);
+}

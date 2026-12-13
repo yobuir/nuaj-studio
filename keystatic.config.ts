@@ -184,6 +184,16 @@ export default config({
         cta: link("Header button"),
         hero: fields.object(
           {
+            variant: fields.select({
+              label: "Hero design",
+              description: "Cloth: moving 3D lace that rolls up. Weave: calm ivory page with photos weaving in. Patchwork: fabric patches stitched together.",
+              options: [
+                { label: "Cloth (3D lace)", value: "cloth" },
+                { label: "Weave (photo frame)", value: "weave" },
+                { label: "Patchwork", value: "patchwork" },
+              ],
+              defaultValue: "cloth",
+            }),
             kicker: text("Small line above the headline"),
             headline: lines("Headline"),
             intro: longText("Introduction"),

@@ -7,3 +7,8 @@ next-env.d.ts
 .DS_Store
 .next-test
 .next-cmsdev
+
+# secrets (Keystatic GitHub app keys, Resend key…) — never commit
+.env
+.env.*
+!.env.example

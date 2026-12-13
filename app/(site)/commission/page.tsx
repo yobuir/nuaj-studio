@@ -40,7 +40,7 @@ export default function CommissionPage() {
       </PageHero>
 
       <section className={styles.how} data-header="dark" aria-label="How it works">
-        <SectionHead index="(01)" label="How it works" question="Three steps, made by hand." questionAs="h2" />
+        <SectionHead index="(01)" label="How it works" question={`${["One", "Two", "Three", "Four", "Five", "Six", "Seven"][c.steps.length - 1] ?? c.steps.length} steps, made by hand.`} questionAs="h2" />
         <Reveal as="ul" stagger className={styles.steps}>
           {c.steps.map((s, i) => (
             <li key={s.title}>

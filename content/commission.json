@@ -1,28 +1,32 @@
 {
   "seo": {
-    "title": "Commission a piece",
-    "description": "Commission custom textile art from Nuaj Studio: handmade wall pieces and installations for homes, hotels, offices and public spaces — made from your idea, and sometimes your own fabric."
+    "title": "Start your commission",
+    "description": "Commission your own textile art piece from NUAJ, made from fabrics that are meaningful to you — a tapestry that memorializes your story."
   },
   "label": "Commissions",
   "question": "Where does your piece begin?",
   "title": [
-    "Commission",
-    "a project"
+    "Start your",
+    "commission"
   ],
-  "kicker": "Custom textile art",
-  "intro": "A piece made for one place and the people who live with it — designed around your idea, your room and, if you like, fabric that already means something to you.",
+  "kicker": "Commissions",
+  "intro": "Commission your own art piece made from fabrics that are meaningful to you. Let's partner to create an art piece that memorializes your story.",
   "steps": [
     {
-      "title": "Tell me your idea",
-      "text": "Share what you have in mind and any fabrics you'd like to use."
+      "title": "Inquiry",
+      "text": "Tell me your idea. Share what you have in mind and pictures of any fabrics you'd like to use."
     },
     {
-      "title": "I send a quote",
-      "text": "You'll get a design idea, a price, and a timeline."
+      "title": "Consultation",
+      "text": "We'll discuss the story of your fabrics and determine size, timeline, and budget."
     },
     {
-      "title": "I make your piece",
-      "text": "I'll keep you updated, then deliver it to you."
+      "title": "Design",
+      "text": "You'll get a design concept, timeline, and a quote."
+    },
+    {
+      "title": "Fabrication",
+      "text": "Once the design is approved, we craft your unique piece. I'll keep you updated, then deliver it to you."
     }
   ],
   "image": "/images/commission/image.jpg",
