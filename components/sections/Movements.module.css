@@ -1,0 +1,56 @@
+.movements {
+  padding: var(--sp-9) var(--gutter);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-6);
+  text-align: center;
+  background: var(--c-ivory);
+  border-top: 1px dashed var(--c-line);
+}
+.kicker,
+.caption {
+  color: var(--c-ink-soft);
+}
+.caption {
+  max-width: 34ch;
+}
+.words {
+  font-family: var(--font-display);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.25em;
+  font-weight: 300;
+  font-size: clamp(3rem, 9.5vw, 11rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+}
+.item:nth-child(2) .word {
+  font-style: italic;
+  color: var(--c-cobalt);
+}
+.pic {
+  position: relative;
+  display: inline-block;
+  width: 0.95em;
+  height: 1.15em;
+  overflow: hidden;
+  border-radius: 999px; /* pebble-shaped window */
+  box-shadow: 0 14px 30px -14px rgb(15 23 54 / 0.5);
+}
+.item:nth-child(odd) .pic {
+  rotate: -6deg;
+}
+.item:nth-child(even) .pic {
+  rotate: 4deg;
+}
+.pic img {
+  object-fit: cover;
+}

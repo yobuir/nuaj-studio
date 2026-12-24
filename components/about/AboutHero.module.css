@@ -34,6 +34,7 @@
   color: var(--c-cobalt);
 }
 .role {
+  margin-top: var(--sp-4);
   color: var(--c-ink-soft);
 }
 .intro {

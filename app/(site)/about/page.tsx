@@ -8,9 +8,6 @@ import site from "@/content/site.json";
 import { SITE_URL, abs } from "@/lib/seo";
 import AboutHero from "@/components/about/AboutHero";
 import AboutStory from "@/components/about/AboutStory";
-import Influences from "@/components/about/Influences";
-import Principles from "@/components/about/Principles";
-import StudioStrip from "@/components/about/StudioStrip";
 import AboutCta from "@/components/about/AboutCta";
 
 export const metadata: Metadata = {
@@ -56,9 +53,6 @@ export default function AboutPage() {
       />
       <AboutHero content={about.hero} />
       <AboutStory content={about.story} />
-      <Influences content={about.influences} />
-      <Principles content={about.principles} />
-      <StudioStrip content={about.studio} />
       <AboutCta content={about.cta} />
     </>
   );

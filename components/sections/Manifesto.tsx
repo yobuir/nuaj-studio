@@ -4,10 +4,10 @@
  * MANIFESTO — a short statement in large type.
  *
  * As you scroll, each word fills from an outline to solid ink, and a
- * thread (continuing the hero's hand-off thread) stitches through the
+ * thread stitches through the
  * lines, passing OVER some letters and UNDER others.
  *
- * Text: content/site.json → "manifesto". Words wrapped in *asterisks*
+ * Text: content/works.json → "manifesto" (shown on /work). Words wrapped in *asterisks*
  * are set in italic cobalt.
  */
 import { useEffect, useRef } from "react";
@@ -41,8 +41,7 @@ function toWords(text: string) {
   });
 }
 
-// The thread: drops in from the top centre (where the hero's thread
-// ended), then meanders across the text block and exits bottom-right.
+// The thread: drops in from the top centre, then meanders across the text block and exits bottom-right.
 const THREAD =
   "M500 0 C500 60 480 90 380 110 C200 150 60 150 40 230 C20 320 300 300 520 300 C760 300 980 330 960 430 C940 520 640 520 460 560 C300 600 260 680 420 720 C560 760 900 740 1000 800";
 
@@ -89,7 +88,7 @@ export default function Manifesto({ content }: Props) {
   }, []);
 
   return (
-    <section ref={rootRef} id="about" className={styles.manifesto} data-header="light" aria-label={content.label}>
+    <section ref={rootRef} id="studio" className={styles.manifesto} data-header="light" aria-label={content.label}>
       <SectionHead index={content.index} label={content.label} question={content.question} questionAs="h2" className={styles.head} />
 
       <div className={styles.body}>

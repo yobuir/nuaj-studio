@@ -4,6 +4,7 @@ import works from "@/content/works.json";
 import { getProjects } from "@/lib/cms";
 import PageHero from "@/components/pages/PageHero";
 import WorkIndex from "@/components/pages/WorkIndex";
+import Manifesto from "@/components/sections/Manifesto";
 
 export const metadata: Metadata = {
   title: works.page.seo.title,
@@ -18,6 +19,7 @@ export default async function WorkPage() {
     <>
       <PageHero index="(Work)" label={works.page.label} question={works.page.question} title={works.page.title} intro={works.page.intro} />
       <WorkIndex items={items} content={works} />
+      <Manifesto content={works.manifesto} />
     </>
   );
 }

@@ -3,33 +3,6 @@
     "title": "Wearables",
     "description": "NUAJ wearables: pieces designed from new fabrics, made to stand out in a crowd."
   },
-  "label": "Wearables",
-  "question": "Can cloth carry a story on the body?",
-  "title": [
-    "Wearables"
-  ],
-  "intro": "Wearable pieces designed from new fabrics — made to stand out in a crowd.",
-  "quote": "Fashion is self-expression. It is who I am, how I feel, and who I want to be.",
-  "story": [
-    "Along with tapestries for display, we design wearable pieces from new fabrics, designed to stand out in a crowd.",
-    "Each wearable carries the studio's way of working: fabrics transformed into layered shapes, textures and patterns."
-  ],
-  "image": "/images/wearables/image.jpg",
-  "imageAlt": "Collage from Stephanie's sketchbook: a dress she designed and sewed from African-print fabrics",
-  "details": [
-    {
-      "image": "/images/wearables/details/0/image.jpg",
-      "alt": "Mint and gold guipure lace"
-    },
-    {
-      "image": "/images/wearables/details/1/image.jpg",
-      "alt": "Folded gold aso-oke"
-    },
-    {
-      "image": "/images/wearables/details/2/image.jpg",
-      "alt": "Lace leaf detail"
-    }
-  ],
   "notify": {
     "title": "Be the first to see the pieces",
     "text": "Join the studio letters and you'll hear first when wearables are available.",

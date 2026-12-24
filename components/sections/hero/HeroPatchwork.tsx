@@ -27,7 +27,7 @@ const CROPS = ["30% 20%", "70% 60%", "50% 80%", "20% 50%", "80% 30%", "40% 40%",
 const SCALES = [180, 240, 160, 300, 200, 260, 220, 190];
 const TILTS = [-1.2, 0.8, 0, 1.4, -0.6, 0.4, -1, 0.9];
 
-export default function HeroPatchwork({ content, images, location }: { content: HeroContent; images: string[]; location: string }) {
+export default function HeroPatchwork({ content, images }: { content: HeroContent; images: string[] }) {
   const rootRef = useRef<HTMLElement>(null);
   const PATCHES = 16; // + the text patch → fills 6×4 (desktop) / 3×6 (phones)
 
@@ -113,9 +113,6 @@ export default function HeroPatchwork({ content, images, location }: { content: 
     <section ref={rootRef} id="top" className={styles.hero} data-header="dark" aria-label="Introduction">
       <div className={styles.grid}>
         <div className={styles.center} data-center>
-          <p className={`${styles.kicker} caps`} data-fade>
-            {content.kicker} — {location}
-          </p>
           <RevealText as="h1" lines={content.headline} play="intro" className={styles.title} />
           <div className={styles.actions} data-fade>
             <Button href={content.primaryCta.href}>{content.primaryCta.label}</Button>

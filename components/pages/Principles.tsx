@@ -1,9 +1,9 @@
 /**
- * ABOUT — How I work: three promises, set large on night indigo.
+ * PRINCIPLES — three promises, set large on night indigo (bottom of /commission).
  * Each row is joined by a running stitch; on hover the stitch fills
  * with gold thread and the row's title shifts, like pulling a thread tight.
  *
- * Content: content/about.json → "principles".
+ * Content: content/commission.json → "principles".
  */
 import SectionHead from "@/components/ui/SectionHead";
 import Reveal from "@/components/ui/Reveal";

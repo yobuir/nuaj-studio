@@ -1,17 +1,16 @@
 "use client";
 
 /**
- * SELECTED WORKS — an uneven, editorial grid (not a masonry).
+ * SELECTED WORKS — a tidy grid of small square cards.
  *
  * - Each image UNROLLS downward when it scrolls into view, like cloth
  *   coming off a bolt (a rolled edge travels down the picture).
  * - Hover (desktop): the image ripples like touched cloth (WebGL, see
  *   lib/webgl/hover/HoverDistort.ts) and the cursor becomes "View".
  * - Fast scrolling makes the images lean slightly (data-skew).
- * - Each item links to /work/[slug] (pages come later).
+ * - Each item links to /work/[slug].
  *
- * Content: content/works.json. Placement repeats every 5 items, so you can
- * add as many projects as you like.
+ * Content: content/projects/*.json (cards), content/works.json (heading).
  */
 import { useEffect, useRef } from "react";
 import Image from "next/image";
@@ -31,7 +30,6 @@ export type Work = {
   materials: string;
   image: string;
   alt: string;
-  size: string;
   placeholder?: boolean;
 };
 
@@ -40,13 +38,6 @@ type Props = {
   items: Work[];
   /** false on /work, where the page has its own heading */
   showHead?: boolean;
-};
-
-const SIZES: Record<string, string> = {
-  large: "(max-width: 767px) 100vw, 55vw",
-  wide: "(max-width: 767px) 100vw, 60vw",
-  tall: "(max-width: 767px) 80vw, 34vw",
-  small: "(max-width: 767px) 70vw, 26vw",
 };
 
 export default function Works({ content, items, showHead = true }: Props) {
@@ -118,24 +109,23 @@ export default function Works({ content, items, showHead = true }: Props) {
         <SectionHead index={content.index} label={content.label} question={content.question} />
         <RevealText as="h2" lines={content.title} className={styles.title} />
         <a href="/work" className={`${styles.count} caps`}>
-          All {String(items.length).padStart(2, "0")} pieces →
+          {items.length > 1 ? `All ${String(items.length).padStart(2, "0")} pieces` : "See the work"} →
         </a>
       </header>
       ) : null}
 
       <ul className={styles.grid}>
-        {items.map((w, i) => (
-          <li key={w.slug} className={`${styles.item} ${styles[w.size] ?? ""}`}>
+        {items.map((w) => (
+          <li key={w.slug} className={styles.item}>
             <a href={`/work/${w.slug}`} className={styles.link} data-cursor="view" data-cursor-label="View">
               <div data-skew>
                 <div className={styles.media} data-unroll data-distort>
-                  <Image src={w.image} alt={w.alt} fill sizes={SIZES[w.size] ?? "50vw"} className={styles.img} />
+                  <Image src={w.image} alt={w.alt} fill sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 20rem" className={styles.img} />
                   <span className={styles.edge} data-edge aria-hidden="true" />
                   {w.placeholder ? <span className={`${styles.placeholder} caps`}>Placeholder</span> : null}
                 </div>
               </div>
               <div className={styles.meta} data-meta>
-                <span className={`${styles.num} caps`}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 className={styles.name}>{w.title}</h3>
                 <span className={`${styles.details} caps`}>
                   {w.category} · {w.year}

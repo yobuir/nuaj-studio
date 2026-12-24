@@ -16,6 +16,7 @@
   gap: var(--sp-5);
 }
 .field {
+  position: relative; /* keeps the hidden file input inside the form */
   display: grid;
   gap: var(--sp-2);
 }

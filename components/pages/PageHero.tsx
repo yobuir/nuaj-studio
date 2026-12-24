@@ -1,5 +1,5 @@
 /**
- * PageHero — the opening of every inner page (Work, Commissions, Journal…).
+ * PageHero — the opening of every inner page (Work, Commissions…).
  * Same voice as the homepage: "(label)" + a question, a large threaded title,
  * a short intro, and an optional slot on the right (image, filters…).
  */

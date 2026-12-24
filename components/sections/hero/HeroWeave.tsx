@@ -24,7 +24,7 @@ export type Slide = { image: string; alt: string; caption: string };
 
 const HOLD = 4200; // ms each photo stays before the next weaves in
 
-export default function HeroWeave({ content, slides, location }: { content: HeroContent; slides: Slide[]; location: string }) {
+export default function HeroWeave({ content, slides }: { content: HeroContent; slides: Slide[] }) {
   const rootRef = useRef<HTMLElement>(null);
   const weaves = useRef<(WeaveHandle | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -68,9 +68,6 @@ export default function HeroWeave({ content, slides, location }: { content: Hero
   return (
     <section ref={rootRef} id="top" className={styles.hero} data-header="light" aria-label="Introduction">
       <div className={styles.copy}>
-        <p className={`${styles.kicker} caps`} data-fade>
-          {content.kicker} — {location}
-        </p>
         <RevealText as="h1" lines={content.headline} play="intro" className={styles.title} />
         <p className={styles.intro} data-fade>
           {content.intro}

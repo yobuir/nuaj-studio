@@ -23,12 +23,11 @@ const VARIANTS: { id: HeroVariant; label: string }[] = [
 type Props = {
   variant: HeroVariant;
   content: HeroContent;
-  location: string;
   slides: Slide[];
   patchImages: string[];
 };
 
-export default function HeroSwitch({ variant, content, location, slides, patchImages }: Props) {
+export default function HeroSwitch({ variant, content, slides, patchImages }: Props) {
   const [shown, setShown] = useState<HeroVariant>(variant);
   const [preview, setPreview] = useState(false);
 
@@ -43,11 +42,11 @@ export default function HeroSwitch({ variant, content, location, slides, patchIm
   return (
     <>
       {shown === "weave" ? (
-        <HeroWeave content={content} slides={slides} location={location} />
+        <HeroWeave content={content} slides={slides} />
       ) : shown === "patchwork" ? (
-        <HeroPatchwork content={content} images={patchImages} location={location} />
+        <HeroPatchwork content={content} images={patchImages} />
       ) : (
-        <Hero content={content} location={location} />
+        <Hero content={content} />
       )}
 
       {preview ? (

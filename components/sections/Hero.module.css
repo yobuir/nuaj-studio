@@ -2,8 +2,11 @@
    Change the height to make the roll faster (smaller) or slower (bigger). */
 .hero {
   position: relative;
+  z-index: 2;
   height: 220svh;
-  background: var(--c-ivory);
+  /* The next section slides up UNDER the cloth as it rolls away */
+  margin-bottom: -100svh;
+  pointer-events: none;
 }
 
 .frame {
@@ -12,74 +15,10 @@
   height: 100svh;
   overflow: hidden;
   color: var(--c-ivory);
+  pointer-events: auto;
 }
-
-/* ---------------- Under the cloth ---------------- */
-.under {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: var(--sp-6);
-  padding: var(--header-h) var(--gutter) var(--sp-8);
-  color: var(--c-ink);
-  text-align: center;
-}
-.underKicker {
-  color: var(--c-ink-soft);
-}
-.underWords {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  column-gap: 0.25em;
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(3rem, 9.5vw, 11rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
-}
-.underItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.18em;
-}
-.underItem:nth-child(2) .underWord {
-  font-style: italic;
-  color: var(--c-cobalt);
-}
-.underWord {
-  display: inline-block;
-}
-.underPic {
-  position: relative;
-  display: inline-block;
-  width: 0.95em;
-  height: 1.15em;
-  overflow: hidden;
-  border-radius: 999px; /* pebble-shaped window */
-  box-shadow: 0 14px 30px -14px rgb(15 23 54 / 0.5);
-}
-.underItem:last-child .underPic {
-  display: none;
-}
-.underPic img {
-  object-fit: cover;
-}
-.underCaption {
-  max-width: 34ch;
-  color: var(--c-ink-soft);
-}
-:global(html.js) .under [data-reveal-word],
-:global(html.js) .under [data-reveal-meta] {
-  opacity: 0;
-}
-:global(html.js) .under [data-reveal-pic] {
-  clip-path: inset(100% 0 0 0);
+.frame[data-rolled] {
+  visibility: hidden;
 }
 
 /* ---------------- Media ---------------- */
@@ -87,7 +26,7 @@
   --lift: 0%;
   position: absolute;
   inset: 0;
-  z-index: 1; /* above the "under the cloth" layer */
+  z-index: 1;
   background: var(--c-night);
   /* Fallback roll: the photo lifts away from the bottom */
   clip-path: inset(0 0 var(--lift) 0);
@@ -168,15 +107,6 @@
   pointer-events: auto;
 }
 
-.kicker {
-  grid-column: 1 / span 6;
-  opacity: 0.9;
-}
-.index {
-  opacity: 0.6;
-  margin-right: 0.6em;
-}
-
 .title {
   grid-column: 1 / span 9;
   grid-row: 3;
@@ -203,8 +133,8 @@
   gap: var(--sp-5);
 }
 .intro {
-  font-size: var(--fs-body);
-  line-height: 1.5;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
   max-width: 30ch;
 }
 .actions {
@@ -212,6 +142,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-5);
+}
+.actions > :first-child {
+  text-shadow: none; /* the button has its own background */
 }
 .textLink {
   display: inline-flex;
@@ -238,13 +171,13 @@
   z-index: 3;
   right: var(--gutter);
   bottom: calc(var(--sp-7) + 0.4rem);
-  width: clamp(11rem, 15vw, 14rem);
+  width: clamp(12rem, 16vw, 15rem);
   padding: 1rem 1.1rem 1.1rem;
   display: grid;
   gap: 0.25rem;
   background: var(--c-ivory);
   color: var(--c-ink);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   line-height: 1.35;
   /* stitched edge */
   outline: 1px dashed rgb(21 22 28 / 0.35);
@@ -297,18 +230,6 @@
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-/* ---------------- Hand-off thread ---------------- */
-.handoff {
-  position: absolute;
-  left: 50%;
-  top: 80%;
-  bottom: 0;
-  width: 1px;
-  background: var(--c-cobalt);
-  transform: scaleY(0);
-  transform-origin: top;
-}
-
 /* ---------------- Tablet ---------------- */
 @media (max-width: 1100px) {
   .title {
@@ -331,9 +252,6 @@
     grid-template-rows: auto 1fr auto auto;
     row-gap: var(--sp-6);
     padding-bottom: calc(var(--sp-7) + 2rem);
-  }
-  .kicker {
-    grid-column: 1 / -1;
   }
   .title {
     grid-row: 3;

@@ -7,6 +7,7 @@
  * social previews, so set this before launch.
  */
 import site from "@/content/site.json";
+import commission from "@/content/commission.json";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || site.seo.siteUrl || "http://localhost:3000").replace(/\/$/, "");
 
@@ -67,7 +68,7 @@ export function homeJsonLd(projects: { slug: string; title: string; year: string
         serviceType: "Commissioned textile art",
         provider: { "@id": orgId },
         areaServed: site.brand.location,
-        description: site.commission.text,
+        description: commission.intro,
       },
       ...(realWorks.length
         ? [

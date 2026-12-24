@@ -19,7 +19,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       </a>
       <SmoothScroll>
         <Preloader />
-        <Header nav={site.nav} cta={site.cta} tagline={site.brand.byline} />
+        <Header nav={site.nav} cta={site.cta} tagline={site.brand.tagline} />
         <main id="main">{children}</main>
         <Footer />
         <ScrollFx />

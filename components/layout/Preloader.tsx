@@ -18,13 +18,13 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, EASE } from "@/lib/animations/gsap";
 import { markIntroDone } from "@/lib/animations/motion";
 import { getLenis } from "@/components/providers/SmoothScroll";
-import { LOGO_DOT, LOGO_PATH, LOGO_STROKE, LOGO_VIEWBOX } from "@/components/ui/Logo";
+import { LOGO_VIEWBOX, SewnLogo } from "@/components/ui/Logo";
 import styles from "./Preloader.module.css";
 
 export const VISITED_KEY = "nuaj:visited";
 
 /** Lead-in thread: from far off-screen left, curving into the start of the "n". */
-const LEAD_IN = "M-2400 560 C-1500 560 -700 600 -300 560 C-120 540 0 500 22 410";
+const LEAD_IN = "M-3360 800 C-2100 800 -980 860 -420 800 C-160 770 20 740 33 600";
 
 export default function Preloader() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -55,11 +55,11 @@ export default function Preloader() {
     const svg = svgRef.current!;
     const lead = svg.querySelector<SVGPathElement>("[data-lead]")!;
     const stroke = svg.querySelector<SVGPathElement>("[data-logo-stroke]")!;
-    const dot = svg.querySelector<SVGCircleElement>("[data-logo-dot]")!;
+    const dot = svg.querySelector<SVGPathElement>("[data-logo-dot]")!;
     // Both paths use pathLength={1000}, so 1000 = the whole length (a big
     // number keeps GSAP's pixel rounding from making the drawing jump).
     // Their hidden starting state is set in CSS (no flash before JS loads).
-    gsap.set(dot, { transformOrigin: "50% 50%", y: -120, scale: 0.4 });
+    gsap.set(dot, { transformOrigin: "50% 50%", y: -165, scale: 0.4 });
 
     const tl = gsap.timeline({ defaults: { ease: EASE.weave } });
 
@@ -101,18 +101,8 @@ export default function Preloader() {
     <div ref={rootRef} className={styles.preloader} aria-hidden="true">
       <div className={styles.panel} />
       <svg ref={svgRef} className={styles.logo} viewBox={LOGO_VIEWBOX}>
-        <path d={LEAD_IN} pathLength={1000} data-lead fill="none" stroke="currentColor" strokeWidth={5} strokeLinecap="round" />
-        <path
-          d={LOGO_PATH}
-          pathLength={1000}
-          data-logo-stroke
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={LOGO_STROKE}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle {...LOGO_DOT} data-logo-dot fill="currentColor" />
+        <path d={LEAD_IN} pathLength={1000} data-lead fill="none" stroke="currentColor" strokeWidth={7} strokeLinecap="round" />
+        <SewnLogo id="logo-preloader" />
       </svg>
     </div>
   );

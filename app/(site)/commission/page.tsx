@@ -1,6 +1,5 @@
 /** /commission — how a commission works + the enquiry form. Content: content/commission.json */
 import type { Metadata } from "next";
-import Image from "next/image";
 import c from "@/content/commission.json";
 import site from "@/content/site.json";
 import { SITE_URL } from "@/lib/seo";
@@ -8,6 +7,7 @@ import PageHero from "@/components/pages/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import Note from "@/components/ui/Note";
 import SectionHead from "@/components/ui/SectionHead";
+import Principles from "@/components/pages/Principles";
 import CommissionForm from "@/components/pages/CommissionForm";
 import styles from "./commission.module.css";
 
@@ -33,10 +33,8 @@ export default function CommissionPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <PageHero index="(Commissions)" label={c.label} question={c.question} title={c.title} intro={c.intro}>
-        <Reveal variant="unroll" className={styles.heroImg}>
-          <Image src={c.image} alt={c.imageAlt} fill priority sizes="(max-width: 960px) 100vw, 40vw" />
-        </Reveal>
+      <PageHero index="(Commissions)" label={c.label} question={c.question} title={c.title}>
+        <p className={styles.intro}>{c.intro}</p>
       </PageHero>
 
       <section className={styles.how} data-header="dark" aria-label="How it works">
@@ -65,6 +63,8 @@ export default function CommissionPage() {
           <CommissionForm copy={c.form} email={site.brand.email} />
         </div>
       </section>
+
+      <Principles content={c.principles} />
     </>
   );
 }

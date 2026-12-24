@@ -21,6 +21,8 @@ export default function WorkIndex({ items, content }: Props) {
 
   return (
     <>
+      {/* filters only once there is more than one kind of work */}
+      {categories.length > 2 ? (
       <div className={styles.filters} role="group" aria-label="Filter work by category">
         {categories.map((c) => {
           const count = c === "All" ? items.length : items.filter((i) => i.category === c).length;
@@ -32,6 +34,7 @@ export default function WorkIndex({ items, content }: Props) {
           );
         })}
       </div>
+      ) : null}
       {/* key → the grid remounts so the unroll reveal plays for the new set */}
       <Works key={active} content={content} items={shown} showHead={false} />
     </>

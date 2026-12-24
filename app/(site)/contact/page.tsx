@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import contact from "@/content/contact.json";
 import site from "@/content/site.json";
 import { SITE_URL } from "@/lib/seo";
-import PageHero from "@/components/pages/PageHero";
+import SectionHead from "@/components/ui/SectionHead";
+import RevealText from "@/components/ui/RevealText";
 import ContactForm from "@/components/pages/ContactForm";
 import SmartLink from "@/components/ui/SmartLink";
-import Note from "@/components/ui/Note";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./contact.module.css";
 
@@ -39,16 +39,18 @@ export default function ContactPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <PageHero index="(Contact)" label={contact.label} question={contact.question} title={contact.title} intro={contact.intro}>
-        <div className={styles.commission}>
-          <p>{contact.commission.text}</p>
-          <SmartLink href={contact.commission.link.href} className={styles.commissionLink}>
-            {contact.commission.link.label} <span aria-hidden="true">→</span>
-          </SmartLink>
+      {/* The form sits at the top of the page; on phones: heading, form, details */}
+      <section id="top" className={`${styles.body} graph`} data-header="light" aria-label="Contact">
+        <div className={styles.intro}>
+          <SectionHead index="(Contact)" label={contact.label} question={contact.question} />
+          <RevealText as="h1" lines={[contact.title.join(" ")]} play="intro" className={styles.title} />
+          <p>{contact.intro}</p>
         </div>
-      </PageHero>
 
-      <section className={`${styles.body} graph`} data-header="light" aria-label="Contact details and form">
+        <div className={styles.formWrap}>
+          <ContactForm copy={contact.form} email={brand.email} />
+        </div>
+
         <Reveal as="div" stagger className={styles.details}>
           <div className={styles.detail}>
             <p className="caps">{contact.details.emailLabel}</p>
@@ -69,19 +71,13 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-          <div className={styles.detail}>
-            <p className="caps">{contact.details.locationLabel}</p>
-            <p>{brand.location}</p>
-            <p className={styles.small}>{brand.byline}</p>
+          <div className={styles.commission}>
+            <p>{contact.commission.text}</p>
+            <SmartLink href={contact.commission.link.href} className={styles.commissionLink}>
+              {contact.commission.link.label} <span aria-hidden="true">→</span>
+            </SmartLink>
           </div>
-          <Note arrow="down-right" rotate={-4} className={styles.note}>
-            {contact.note}
-          </Note>
         </Reveal>
-
-        <div className={styles.formWrap}>
-          <ContactForm copy={contact.form} email={brand.email} />
-        </div>
       </section>
     </>
   );

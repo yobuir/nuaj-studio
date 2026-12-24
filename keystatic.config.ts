@@ -54,8 +54,8 @@ export default config({
   ui: {
     brand: { name: "Nuaj Studio" },
     navigation: {
-      "Work & writing": ["projects", "journal"],
-      Pages: ["about", "commission", "wearables", "contact", "workPage", "journalPage", "voices"],
+      Work: ["projects"],
+      Pages: ["about", "commission", "wearables", "contact", "workPage"],
       Settings: ["site"],
     },
   },
@@ -85,17 +85,6 @@ export default config({
         year: text("Year"),
         kind: text("Kind of piece", 'e.g. "Mixed media textile art"'),
         materials: text("Materials", 'e.g. "Stitched lace, aso-oke & acrylic beads"'),
-        size: fields.select({
-          label: "Shape in the grid",
-          description: "How the cover image is cropped in the Work grid.",
-          options: [
-            { label: "Large", value: "large" },
-            { label: "Wide", value: "wide" },
-            { label: "Tall", value: "tall" },
-            { label: "Small", value: "small" },
-          ],
-          defaultValue: "large",
-        }),
         image: fields.image({ label: "Cover image", directory: "public/images/projects", publicPath: "/images/projects/", validation: { isRequired: true } }),
         alt: alt(),
         intro: longText("Introduction", "One or two sentences shown under the facts."),
@@ -122,24 +111,6 @@ export default config({
       },
     }),
 
-    /* ---------------- Journal ---------------- */
-    journal: collection({
-      label: "Journal posts",
-      path: "content/posts/*",
-      slugField: "title",
-      format: { contentField: "body" },
-      columns: ["date", "category"],
-      schema: {
-        title: fields.slug({ name: { label: "Title" }, slug: { label: "Web address" } }),
-        date: fields.date({ label: "Date", validation: { isRequired: true } }),
-        category: text("Category", 'e.g. "Process", "Studio", "Wearables"'),
-        excerpt: longText("Short summary", "One line, shown in lists and on Google."),
-        image: fields.image({ label: "Cover image", directory: "public/images/journal", publicPath: "/images/journal/" }),
-        alt: alt(),
-        placeholder: fields.checkbox({ label: "Placeholder / draft" }),
-        body: fields.markdoc({ label: "Post", options: { image: { directory: "public/images/journal", publicPath: "/images/journal/" } } }),
-      },
-    }),
   },
 
   singletons: {
@@ -154,9 +125,8 @@ export default config({
           {
             name: text("Studio name"),
             artist: text("Artist name"),
-            tagline: text("Tagline"),
-            byline: text("Byline (header)"),
-            location: text("Location", "City / region shown on the site."),
+            tagline: text("Tagline (next to the logo)"),
+            location: text("Location", "Not shown on the site: only tells search engines where you work."),
             email: text("Studio email"),
             social: fields.array(fields.object({ label: text("Name", 'e.g. "Instagram"'), href: text("Profile link (full URL)") }), {
               label: "Social links",
@@ -194,7 +164,6 @@ export default config({
               ],
               defaultValue: "cloth",
             }),
-            kicker: text("Small line above the headline"),
             headline: lines("Headline"),
             intro: longText("Introduction"),
             primaryCta: link("Main button"),
@@ -219,29 +188,8 @@ export default config({
               },
               { label: "Sewn label card" },
             ),
-            reveal: fields.object(
-              {
-                kicker: text("Small label"),
-                words: fields.array(fields.object({ word: text("Word"), image: image("site", "Image"), alt: alt() }), {
-                  label: "Words",
-                  itemLabel: (p) => p.fields.word.value,
-                }),
-                caption: text("Caption"),
-              },
-              { label: "Under the cloth (revealed on scroll)" },
-            ),
           },
           { label: "Homepage — hero" },
-        ),
-        manifesto: fields.object(
-          {
-            ...head(),
-            statement: longText("Statement", "Wrap words in *asterisks* to set them in blue italics."),
-            aside: longText("Paragraph"),
-            note: text("Handwritten note (optional)"),
-            link: link("Link"),
-          },
-          { label: "Homepage — manifesto" },
         ),
         disciplines: fields.object(
           {
@@ -274,21 +222,9 @@ export default config({
           },
           { label: "Homepage — process" },
         ),
-        commission: fields.object(
-          {
-            ...head(),
-            title: lines("Title"),
-            text: longText("Text"),
-            note: text("Handwritten note (optional)"),
-            steps: steps("Steps"),
-            cta: link("Button"),
-          },
-          { label: "Homepage — commission section" },
-        ),
+        commission: fields.object({ title: text("Line"), cta: link("Button") }, { label: "Homepage — commission section" }),
         footer: fields.object(
           {
-            question: text("Question"),
-            headline: text("Headline"),
             texture: image("site", "Background artwork"),
             newsletter: fields.object(
               {
@@ -344,28 +280,6 @@ export default config({
           },
           { label: "Story" },
         ),
-        influences: fields.object(
-          {
-            ...head(),
-            items: fields.array(fields.object({ title: text("Title"), text: longText("Text"), image: image("about", "Image"), alt: alt() }), {
-              label: "Influences",
-              itemLabel: (p) => p.fields.title.value,
-            }),
-          },
-          { label: "Influences" },
-        ),
-        principles: fields.object({ ...head(), items: steps("Principles") }, { label: "How I work" }),
-        studio: fields.object(
-          {
-            ...head(),
-            note: text("Handwritten note (optional)"),
-            photos: fields.array(fields.object({ image: image("about", "Photo"), alt: alt(), caption: text("Handwritten caption") }), {
-              label: "Photos",
-              itemLabel: (p) => p.fields.caption.value || "Photo",
-            }),
-          },
-          { label: "The cutting table" },
-        ),
         cta: fields.object({ title: lines("Title"), primary: link("Main button"), secondary: link("Second button") }, { label: "Closing" }),
       },
     }),
@@ -382,10 +296,9 @@ export default config({
         title: lines("Title"),
         kicker: text("Form section label"),
         intro: longText("Introduction"),
-        image: image("commission", "Image"),
-        imageAlt: alt(),
         note: text("Handwritten note (optional)"),
         steps: steps("How it works"),
+        principles: fields.object({ ...head(), items: steps("Principles") }, { label: "What guides every piece (bottom of the page)" }),
         form: fields.object(
           {
             title: text("Form title"),
@@ -412,15 +325,6 @@ export default config({
       format: { data: "json" },
       schema: {
         seo: seo(),
-        label: text("Label"),
-        question: text("Opening question"),
-        title: lines("Title"),
-        intro: longText("Introduction"),
-        image: image("wearables", "Main image"),
-        imageAlt: alt(),
-        quote: longText("Quote"),
-        story: fields.array(fields.text({ label: "Paragraph", multiline: true }), { label: "Story", itemLabel: (p) => p.value.slice(0, 60) }),
-        details: fields.array(fields.object({ image: image("wearables", "Image"), alt: alt() }), { label: "Detail photos", itemLabel: (p) => p.fields.alt.value }),
         notify: fields.object({ title: text("Title"), text: longText("Text"), button: text("Button"), href: text("Button goes to") }, { label: "Get notified" }),
       },
     }),
@@ -439,7 +343,7 @@ export default config({
         note: text("Handwritten note (optional)"),
         commission: fields.object({ text: text("Prompt"), link: link("Link") }, { label: "Commission prompt" }),
         details: fields.object(
-          { emailLabel: text("Email label"), socialLabel: text("Social label"), locationLabel: text("Location label"), reply: text("Reply time note") },
+          { emailLabel: text("Email label"), socialLabel: text("Social label"), reply: text("Reply time note") },
           { label: "Details labels" },
         ),
         form: fields.object(
@@ -461,7 +365,7 @@ export default config({
       },
     }),
 
-    /* ---------------- Work & Journal page texts ---------------- */
+    /* ---------------- Work page texts ---------------- */
     workPage: singleton({
       label: "Work page & homepage grid",
       path: "content/works",
@@ -473,42 +377,27 @@ export default config({
           { seo: seo(), label: text("Label"), question: text("Opening question"), title: lines("Title"), intro: longText("Introduction") },
           { label: "/work page" },
         ),
-      },
-    }),
-    journalPage: singleton({
-      label: "Journal page & homepage section",
-      path: "content/journal",
-      format: { data: "json" },
-      schema: {
-        ...head(),
-        title: text("Homepage section title"),
-        page: fields.object(
-          { seo: seo(), label: text("Label"), question: text("Opening question"), title: lines("Title"), intro: longText("Introduction") },
-          { label: "/journal page" },
+        movements: fields.object(
+          {
+            kicker: text("Small label"),
+            words: fields.array(fields.object({ word: text("Word"), image: image("work", "Image"), alt: alt() }), {
+              label: "Words",
+              itemLabel: (p) => p.fields.word.value,
+            }),
+            caption: text("Caption"),
+          },
+          { label: "Project pages — Cut, compose, stitch" },
         ),
-      },
-    }),
-
-    /* ---------------- Testimonials & press ---------------- */
-    voices: singleton({
-      label: "Kind words & press",
-      path: "content/voices",
-      format: { data: "json" },
-      schema: {
-        ...head(),
-        testimonials: fields.array(
-          fields.object({
-            quote: longText("Quote"),
-            name: text("Name"),
-            role: text("Role / project"),
-            placeholder: fields.checkbox({ label: "Placeholder" }),
-          }),
-          { label: "Testimonials", itemLabel: (p) => p.fields.name.value || "Quote" },
+        manifesto: fields.object(
+          {
+            ...head(),
+            statement: longText("Statement", "Wrap words in *asterisks* to set them in blue italics."),
+            aside: longText("Paragraph"),
+            note: text("Handwritten note (optional)"),
+            link: link("Link"),
+          },
+          { label: "The studio statement" },
         ),
-        press: fields.array(fields.object({ name: text("Name"), placeholder: fields.checkbox({ label: "Placeholder" }) }), {
-          label: "Press & exhibitions",
-          itemLabel: (p) => p.fields.name.value,
-        }),
       },
     }),
   },

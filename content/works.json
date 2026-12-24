@@ -1,5 +1,5 @@
 {
-  "index": "(05)",
+  "index": "(03)",
   "label": "Selected work",
   "question": "What does a story look like in cloth?",
   "title": [
@@ -18,5 +18,38 @@
       "work"
     ],
     "intro": "Commissioned pieces, textile surfaces and wearables — each one cut, composed and stitched by hand."
+  },
+  "movements": {
+    "kicker": "How it's made",
+    "words": [
+      {
+        "word": "Cut,",
+        "image": "/images/work/movements/words/0/image.jpg",
+        "alt": "Cobalt lace cut into wavy strips"
+      },
+      {
+        "word": "compose,",
+        "image": "/images/work/movements/words/1/image.jpg",
+        "alt": "Hands arranging lace pieces on aso-oke"
+      },
+      {
+        "word": "stitch.",
+        "image": "/images/work/movements/words/2/image.jpg",
+        "alt": "Lace being stitched onto gold aso-oke"
+      }
+    ],
+    "caption": "Every Nuaj piece is made by hand, in three movements."
+  },
+  "manifesto": {
+    "index": "(01)",
+    "label": "The studio",
+    "statement": "NUAJ is a textile art studio shaping fabrics into *multidimensional art.* Our vision is to stitch beauty, one piece at a time.",
+    "aside": "Our approach is to transform fabrics into layered shapes, textures and patterns. Our first work is a patchwork tapestry pieced together from the wedding attire of a couple and their families, stitching many life stories into one piece.",
+    "link": {
+      "label": "About the studio",
+      "href": "/about"
+    },
+    "question": "Where does a story begin?",
+    "note": "made by hand, always"
   }
 }

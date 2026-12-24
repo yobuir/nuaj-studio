@@ -1,24 +1,19 @@
 {
-  "showPlaceholders": true,
+  "showPlaceholders": false,
   "brand": {
     "name": "Nuaj Studio",
     "artist": "Stephanie Onuaja Onyenezi",
     "tagline": "Textile Art Studio",
-    "byline": "By Stephanie Onuaja",
     "location": "United States",
     "email": "hello@example.com",
     "social": [
       {
         "label": "Instagram",
-        "href": "#"
+        "href": "https://www.instagram.com/nuaj.studio"
       },
       {
         "label": "Pinterest",
-        "href": "#"
-      },
-      {
-        "label": "LinkedIn",
-        "href": "#"
+        "href": "https://pin.it/ZhivBT5Mc"
       }
     ]
   },
@@ -51,20 +46,12 @@
       "href": "/work"
     },
     {
-      "label": "Commissions",
-      "href": "/commission"
-    },
-    {
       "label": "Wearables",
       "href": "/wearables"
     },
     {
       "label": "About",
       "href": "/about"
-    },
-    {
-      "label": "Journal",
-      "href": "/journal"
     },
     {
       "label": "Contact",
@@ -77,13 +64,12 @@
   },
   "hero": {
     "variant": "cloth",
-    "kicker": "NUAJ | Textile Art Studio",
     "headline": [
       "Stitching beauty,",
       "one piece",
       "at a time."
     ],
-    "intro": "NUAJ is a textile art studio shaping fabrics into multidimensional art — layered shapes, textures and patterns, stitched by hand.",
+    "intro": "I design, compose and stitch fabrics into textile art—creating beauty for the spaces and people they are made for.",
     "primaryCta": {
       "label": "Start your commission",
       "href": "/commission"
@@ -108,43 +94,10 @@
         "Stitched lace, aso-oke & acrylic beads"
       ],
       "href": "/work/the-mosaic-of-our-story"
-    },
-    "reveal": {
-      "kicker": "Under the cloth",
-      "words": [
-        {
-          "word": "Cut,",
-          "image": "/images/site/hero/reveal/words/0/image.jpg",
-          "alt": "Cobalt lace cut into wavy strips"
-        },
-        {
-          "word": "compose,",
-          "image": "/images/site/hero/reveal/words/1/image.jpg",
-          "alt": "Hands arranging lace pieces on aso-oke"
-        },
-        {
-          "word": "stitch.",
-          "image": "/images/site/hero/reveal/words/2/image.jpg",
-          "alt": "Lace being stitched onto gold aso-oke"
-        }
-      ],
-      "caption": "Every Nuaj piece is made by hand, in three movements."
     }
   },
-  "manifesto": {
-    "index": "(02)",
-    "label": "The studio",
-    "statement": "NUAJ is a textile art studio shaping fabrics into *multidimensional art.* Our vision is to stitch beauty, one piece at a time.",
-    "aside": "Our approach is to transform fabrics into layered shapes, textures and patterns. Our first work is a patchwork tapestry pieced together from the wedding attire of a couple and their families, stitching many life stories into one piece.",
-    "link": {
-      "label": "About the studio",
-      "href": "/about"
-    },
-    "question": "Where does a story begin?",
-    "note": "made by hand, always"
-  },
   "disciplines": {
-    "index": "(03)",
+    "index": "(01)",
     "label": "What I make",
     "items": [
       {
@@ -185,7 +138,7 @@
     "question": "What can cloth become?"
   },
   "process": {
-    "index": "(04)",
+    "index": "(02)",
     "label": "Process",
     "title": [
       "From cloth",
@@ -222,41 +175,13 @@
     "canvasImage": "/images/site/process/canvasImage.webp"
   },
   "commission": {
-    "index": "(06)",
-    "label": "Commissions",
-    "title": [
-      "Have a space",
-      "that needs",
-      "a story?"
-    ],
-    "text": "Commission your own art piece made from fabrics that are meaningful to you. Let's partner to create an art piece that memorializes your story.",
-    "steps": [
-      {
-        "title": "Inquiry",
-        "text": "Tell me your idea. Share what you have in mind and pictures of any fabrics you'd like to use."
-      },
-      {
-        "title": "Consultation",
-        "text": "We'll discuss the story of your fabrics and determine size, timeline, and budget."
-      },
-      {
-        "title": "Design",
-        "text": "You'll get a design concept, timeline, and a quote."
-      },
-      {
-        "title": "Fabrication",
-        "text": "Once the design is approved, we craft your unique piece. I'll keep you updated, then deliver it to you."
-      }
-    ],
+    "title": "Have a space that needs a story?",
     "cta": {
       "label": "Start your commission",
       "href": "/commission"
-    },
-    "question": "Where does your piece begin?",
-    "note": "your own fabric is welcome"
+    }
   },
   "footer": {
-    "headline": "Let's stitch your story into something beautiful.",
     "newsletter": {
       "title": "Studio letters",
       "text": "New work, wearables news and the occasional look at the cutting table.",
@@ -264,7 +189,6 @@
       "button": "Subscribe",
       "success": "Thank you — you're on the list."
     },
-    "question": "Where does your story begin?",
     "texture": "/images/site/footer/texture.jpg"
   }
 }

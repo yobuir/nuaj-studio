@@ -69,9 +69,6 @@
   clip-path: inset(0 calc((1 - var(--stitch)) * 100%) 0 0);
   pointer-events: none;
 }
-.kicker {
-  color: var(--c-ink-soft);
-}
 .title {
   font-size: clamp(2.4rem, min(5.2vw, 8.5svh), 6.6rem);
   line-height: 0.9;

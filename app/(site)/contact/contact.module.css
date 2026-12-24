@@ -5,7 +5,6 @@
   padding: var(--sp-5);
   border: 1px dashed var(--c-ink-soft);
   max-width: 26rem;
-  justify-self: end;
 }
 .commission p {
   font-family: var(--font-display);
@@ -21,17 +20,35 @@
 }
 
 .body {
-  padding: var(--sp-9) var(--gutter);
+  padding: calc(var(--header-h) + var(--sp-6)) var(--gutter) var(--sp-8);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--sp-5);
-  row-gap: var(--sp-8);
+  row-gap: var(--sp-7);
+  grid-template-rows: auto 1fr;
   background-color: var(--c-ivory);
+}
+.intro {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+.intro > p {
+  max-width: 34ch;
+}
+.title {
+  font-size: var(--fs-h1);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
 }
 .details {
   grid-column: 1 / span 4;
+  grid-row: 2;
   display: grid;
-  gap: var(--sp-7);
+  gap: var(--sp-6);
   align-content: start;
 }
 .detail {
@@ -67,19 +84,19 @@
   font-size: var(--fs-small);
   color: var(--c-ink-soft);
 }
-.note {
-  justify-self: start;
-}
 .formWrap {
-  grid-column: 6 / -1;
+  grid-column: 7 / -1;
+  grid-row: 1 / span 2;
 }
 
 @media (max-width: 960px) {
+  .body {
+    grid-template-rows: none;
+  }
+  .intro,
   .details,
   .formWrap {
     grid-column: 1 / -1;
-  }
-  .commission {
-    justify-self: start;
+    grid-row: auto;
   }
 }

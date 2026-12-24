@@ -26,12 +26,14 @@ export default function Header({ nav, cta, tagline }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [tone, setTone] = useState<"dark" | "light">("dark");
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false); // hides the tagline so it never sits on page text
 
   // Work out which section is behind the header
   useEffect(() => {
     let raf = 0;
     const check = () => {
       raf = 0;
+      setScrolled(window.scrollY > 80);
       const y = (ref.current?.offsetHeight ?? 60) / 2;
       const stack = document.elementsFromPoint(window.innerWidth / 2, y);
       for (const el of stack) {
@@ -77,12 +79,13 @@ export default function Header({ nav, cta, tagline }: Props) {
   }, [open]);
 
   return (
-    <header ref={ref} className={styles.header} data-tone={open ? "dark" : tone} data-open={open || undefined}>
-      <SmartLink href="/" className={styles.logo} aria-label="Nuaj Studio — home" data-header-logo>
-        <Logo title="" />
-      </SmartLink>
-
-      <p className={`${styles.tagline} caps`}>{tagline}</p>
+    <header ref={ref} className={styles.header} data-tone={open ? "dark" : tone} data-open={open || undefined} data-scrolled={scrolled || undefined}>
+      <div className={styles.brand}>
+        <SmartLink href="/" className={styles.logo} aria-label="Nuaj Studio — home" data-header-logo>
+          <Logo title="" />
+        </SmartLink>
+        <p className={`${styles.tagline} caps`}>{tagline}</p>
+      </div>
 
       <nav className={styles.nav} aria-label="Main">
         <ul>

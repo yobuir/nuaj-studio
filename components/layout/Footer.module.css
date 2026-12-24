@@ -14,7 +14,7 @@
   background-size: cover;
   background-position: center;
   mix-blend-mode: luminosity;
-  opacity: 0.16;
+  opacity: 0.07;
 }
 .loom {
   position: absolute;
@@ -30,48 +30,15 @@
   gap: var(--sp-8);
 }
 
-.top {
-  display: grid;
-  gap: var(--sp-4);
-  justify-items: start;
-  max-width: 62rem;
-}
-.question {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--fs-lead);
-  opacity: 0.8;
-}
-.headline {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: var(--fs-h1);
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-  font-variation-settings: "SOFT" 100, "opsz" 144;
-}
-.mail {
-  font-size: var(--fs-lead);
-  padding-block: 0.3em;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  transition: background-size var(--dur) var(--ease-weave);
-}
-.mail:hover {
-  background-size: 0 1px;
-  background-position: 100% 100%;
-}
-
 .cols {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr auto;
   gap: var(--sp-6);
-  padding-top: var(--sp-6);
-  border-top: 1px dashed rgb(242 238 230 / 0.4);
+  font-size: var(--fs-lead);
 }
 .cols h2 {
   font-family: var(--font-sans);
   margin-bottom: var(--sp-4);
-  opacity: 0.7;
 }
 .col ul {
   list-style: none;
@@ -87,18 +54,14 @@
 .col a:focus-visible {
   background-size: 100% 1px;
 }
-.byline {
-  opacity: 0.7;
-  margin-top: var(--sp-2);
+.mail {
+  word-break: break-word;
 }
 
 .newsletter {
   display: grid;
   gap: var(--sp-3);
   max-width: 28rem;
-}
-.newsletter > p {
-  opacity: 0.8;
 }
 .form {
   display: flex;
@@ -115,7 +78,7 @@
   font: inherit;
 }
 .form input::placeholder {
-  color: rgb(242 238 230 / 0.55);
+  color: rgb(242 238 230 / 0.8);
 }
 .form input:focus {
   outline: none;
@@ -142,7 +105,7 @@
   color: var(--c-ivory);
   overflow: visible;
 }
-.mark path {
+.mark [data-logo-stroke] {
   stroke-dasharray: 1000 1000;
 }
 
@@ -152,7 +115,6 @@
   gap: var(--sp-4);
   padding-top: var(--sp-4);
   border-top: 1px solid rgb(242 238 230 / 0.2);
-  opacity: 0.8;
 }
 
 @media (max-width: 960px) {

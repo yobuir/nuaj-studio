@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import site from "@/content/site.json";
 import { gsap } from "@/lib/animations/gsap";
 import { prefersReducedMotion } from "@/lib/animations/motion";
-import { LOGO_DOT, LOGO_PATH, LOGO_STROKE, LOGO_VIEWBOX } from "@/components/ui/Logo";
+import { LOGO_VIEWBOX, SewnLogo } from "@/components/ui/Logo";
 import type { LoomGrid } from "@/lib/canvas/LoomGrid";
 import SmartLink from "@/components/ui/SmartLink";
 import styles from "./Footer.module.css";
@@ -33,13 +33,13 @@ export default function Footer() {
     let cancelled = false;
     import("@/lib/canvas/LoomGrid").then(({ LoomGrid }) => {
       if (cancelled || !canvasRef.current) return;
-      grid = new LoomGrid(canvasRef.current, { still: reduced });
+      grid = new LoomGrid(canvasRef.current, { still: reduced, color: "rgba(242,238,230,0.06)" });
     });
 
     // the big mark is sewn as the footer comes into view
     const ctx = gsap.context(() => {
-      const stroke = root.querySelector("[data-mark-stroke]");
-      const dot = root.querySelector("[data-mark-dot]");
+      const stroke = root.querySelector("[data-logo-stroke]");
+      const dot = root.querySelector("[data-logo-dot]");
       if (reduced) {
         gsap.set(stroke, { strokeDashoffset: 0 });
         gsap.set(dot, { opacity: 1 });
@@ -48,7 +48,7 @@ export default function Footer() {
       gsap
         .timeline({ scrollTrigger: { trigger: root.querySelector("[data-mark]"), start: "top 95%", end: "bottom bottom", scrub: true } })
         .fromTo(stroke, { strokeDashoffset: 1000 }, { strokeDashoffset: 0, ease: "none", duration: 1 })
-        .fromTo(dot, { opacity: 0, y: -80 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.15 });
+        .fromTo(dot, { opacity: 0, y: -110 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.15 });
     }, root);
 
     return () => {
@@ -76,14 +76,6 @@ export default function Footer() {
       <canvas ref={canvasRef} className={styles.loom} aria-hidden="true" />
 
       <div className={styles.inner}>
-        <div className={styles.top}>
-          <p className={styles.question}>{footer.question}</p>
-          <p className={styles.headline}>{footer.headline}</p>
-          <a href={`mailto:${brand.email}`} className={styles.mail}>
-            {brand.email}
-          </a>
-        </div>
-
         <div className={styles.cols}>
           <div id="newsletter" className={styles.newsletter}>
             <h2 className="caps">{footer.newsletter.title}</h2>
@@ -119,7 +111,6 @@ export default function Footer() {
                   <SmartLink href={n.href}>{n.label}</SmartLink>
                 </li>
               ))}
-
             </ul>
           </nav>
 
@@ -137,24 +128,15 @@ export default function Footer() {
           </div>
 
           <div className={styles.col}>
-            <h2 className="caps">Based in</h2>
-            <p>{brand.location}</p>
-            <p className={styles.byline}>{brand.byline}</p>
+            <h2 className="caps">Contact</h2>
+            <a href={`mailto:${brand.email}`} className={styles.mail}>
+              {brand.email}
+            </a>
           </div>
         </div>
 
         <svg className={styles.mark} viewBox={LOGO_VIEWBOX} data-mark role="img" aria-label={brand.name}>
-          <path
-            d={LOGO_PATH}
-            pathLength={1000}
-            data-mark-stroke
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={LOGO_STROKE}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle {...LOGO_DOT} data-mark-dot fill="currentColor" />
+          <SewnLogo id="logo-footer" />
         </svg>
 
         <div className={`${styles.bottom} caps`}>

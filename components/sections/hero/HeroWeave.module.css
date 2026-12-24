@@ -17,9 +17,6 @@
   position: relative;
   z-index: 2;
 }
-.kicker {
-  color: var(--c-ink-soft);
-}
 .title {
   font-size: clamp(3.4rem, 8.6vw, 10.5rem);
   line-height: 0.88;
@@ -106,7 +103,7 @@
   gap: 0.25rem;
   background: var(--c-ivory);
   color: var(--c-ink);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   line-height: 1.35;
   outline: 1px dashed rgb(21 22 28 / 0.35);
   outline-offset: -6px;

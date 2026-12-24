@@ -29,8 +29,6 @@
       "text": "Once the design is approved, we craft your unique piece. I'll keep you updated, then deliver it to you."
     }
   ],
-  "image": "/images/commission/image.jpg",
-  "imageAlt": "A finished commissioned piece hanging in afternoon light",
   "note": "your own fabric is welcome",
   "form": {
     "title": "Start your commission",
@@ -44,5 +42,24 @@
     "success": "Thank you — your idea is on its way. I'll be in touch soon.",
     "notConfigured": "The form isn't connected yet. Please email your idea instead:",
     "error": "Something went wrong sending your message. Please try again, or email me:"
+  },
+  "principles": {
+    "index": "(03)",
+    "label": "How I work",
+    "question": "What guides every piece?",
+    "items": [
+      {
+        "title": "Stitching beauty",
+        "text": "One piece at a time — every cut, layer and stitch made by hand."
+      },
+      {
+        "title": "Your story, in fabric",
+        "text": "Pieces made from fabrics that are meaningful to you, so the art memorializes your story."
+      },
+      {
+        "title": "Created to do good works",
+        "text": "Ephesians 2:10"
+      }
+    ]
   }
 }

@@ -1,19 +1,21 @@
 /**
  * /work/[slug] — one page per project (content/projects/*.json, edited in
  * Keystatic → Projects). Add a project and its page is generated automatically:
- * cover → facts → chapters (Gather, Cut, Compose, Stitch… or your own)
+ * cover → facts → "Cut, compose, stitch" → chapters (Gather, Cut, Compose, Stitch… or your own)
  * → gallery → next project.
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import site from "@/content/site.json";
+import works from "@/content/works.json";
 import { getProjects } from "@/lib/cms";
 import { SITE_URL, abs } from "@/lib/seo";
 import RevealText from "@/components/ui/RevealText";
 import Reveal from "@/components/ui/Reveal";
 import SmartLink from "@/components/ui/SmartLink";
 import Button from "@/components/ui/Button";
+import Movements from "@/components/sections/Movements";
 import styles from "./project.module.css";
 
 const projects = () => getProjects();
@@ -100,6 +102,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p>{p.intro}</p>
         </Reveal>
       </section>
+
+      {/* Cut, compose, stitch: leads into the chapters */}
+      <Movements content={works.movements} />
 
       {/* Chapters */}
       {p.chapters.map((c, n) => (
