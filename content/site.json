@@ -175,11 +175,38 @@
     "canvasImage": "/images/site/process/canvasImage.webp"
   },
   "commission": {
-    "title": "Have a space that needs a story?",
+    "index": "(04)",
+    "label": "Commissions",
+    "title": [
+      "Have a space",
+      "that needs",
+      "a story?"
+    ],
+    "text": "Commission your own art piece made from fabrics that are meaningful to you. Let's partner to create an art piece that memorializes your story.",
+    "steps": [
+      {
+        "title": "Inquiry",
+        "text": "Tell me your idea. Share what you have in mind and pictures of any fabrics you'd like to use."
+      },
+      {
+        "title": "Consultation",
+        "text": "We'll discuss the story of your fabrics and determine size, timeline, and budget."
+      },
+      {
+        "title": "Design",
+        "text": "You'll get a design concept, timeline, and a quote."
+      },
+      {
+        "title": "Fabrication",
+        "text": "Once the design is approved, we craft your unique piece. I'll keep you updated, then deliver it to you."
+      }
+    ],
     "cta": {
       "label": "Start your commission",
       "href": "/commission"
-    }
+    },
+    "question": "Where does your piece begin?",
+    "note": "your own fabric is welcome"
   },
   "footer": {
     "newsletter": {

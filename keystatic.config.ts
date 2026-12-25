@@ -232,7 +232,17 @@ export default config({
           },
           { label: "Project page — process (From cloth to story)" },
         ),
-        commission: fields.object({ title: text("Line"), cta: link("Button") }, { label: "Homepage — commission section" }),
+        commission: fields.object(
+          {
+            ...head(),
+            title: lines("Title"),
+            text: longText("Text"),
+            note: text("Handwritten note (optional)"),
+            steps: steps("Steps"),
+            cta: link("Button"),
+          },
+          { label: "Homepage — commission section" },
+        ),
         footer: fields.object(
           {
             texture: image("site", "Background artwork"),
