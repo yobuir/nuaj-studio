@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * DISCIPLINES — Textile design / Wearables / Commissions.
+ * DISCIPLINES — "What I make": Commissions / Wearables.
  *
  * Desktop: the section pins and scrolls sideways. Each panel's image is
  * WOVEN in (warp + weft strips interlock) as the panel slides into view.

@@ -33,7 +33,7 @@ export default function Footer() {
     let cancelled = false;
     import("@/lib/canvas/LoomGrid").then(({ LoomGrid }) => {
       if (cancelled || !canvasRef.current) return;
-      grid = new LoomGrid(canvasRef.current, { still: reduced, color: "rgba(242,238,230,0.06)" });
+      grid = new LoomGrid(canvasRef.current, { still: reduced, color: "rgba(242,238,230,0.012)" });
     });
 
     // the big mark is sewn as the footer comes into view

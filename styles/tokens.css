@@ -20,6 +20,10 @@
   --c-bg: var(--c-ivory);
   --c-fg: var(--c-ink);
   --c-line: rgb(21 22 28 / 0.14);
+  /* Graph-paper grids: change the last number to make them fainter or stronger.
+     (The footer's grid is set in components/layout/Footer.tsx.) */
+  --c-grid: rgb(21 22 28 / 0.012);
+  --c-grid-strong: rgb(21 22 28 / 0.022);
 
   /* ---------- Type ---------- */
   --font-display: var(--font-fraunces), "Times New Roman", serif;

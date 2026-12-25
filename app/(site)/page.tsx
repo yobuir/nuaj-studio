@@ -9,8 +9,8 @@ import works from "@/content/works.json";
 import { getProjects } from "@/lib/cms";
 import { homeJsonLd } from "@/lib/seo";
 import HeroSwitch, { type HeroVariant } from "@/components/sections/hero/HeroSwitch";
+import Manifesto from "@/components/sections/Manifesto";
 import Disciplines from "@/components/sections/Disciplines";
-import Process from "@/components/sections/Process";
 import Works from "@/components/sections/Works";
 import Commission from "@/components/sections/Commission";
 
@@ -35,12 +35,11 @@ export default async function HomePage() {
           ...site.process.steps.map((s) => s.image),
           // fabric photos only (the dress collage's red/white clashes in the patchwork)
           site.disciplines.items[0].image,
-          site.disciplines.items[2].image,
           site.process.finalImage,
         ]}
       />
+      <Manifesto content={site.manifesto} />
       <Disciplines content={site.disciplines} />
-      <Process content={site.process} />
       <Works content={works} items={projects} />
       <Commission content={site.commission} />
     </>

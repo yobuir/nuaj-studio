@@ -5,7 +5,7 @@
     "artist": "Stephanie Onuaja Onyenezi",
     "tagline": "Textile Art Studio",
     "location": "United States",
-    "email": "hello@example.com",
+    "email": "stephanie.onuaja@gmail.com",
     "social": [
       {
         "label": "Instagram",
@@ -69,14 +69,13 @@
       "one piece",
       "at a time."
     ],
-    "intro": "I design, compose and stitch fabrics into textile art—creating beauty for the spaces and people they are made for.",
     "primaryCta": {
-      "label": "Start your commission",
-      "href": "/commission"
+      "label": "View the work",
+      "href": "/work"
     },
     "secondaryCta": {
-      "label": "View the work",
-      "href": "#work"
+      "label": "Contact",
+      "href": "/contact"
     },
     "image": {
       "desktop": "/images/site/hero/image/desktop.jpg",
@@ -96,19 +95,31 @@
       "href": "/work/the-mosaic-of-our-story"
     }
   },
-  "disciplines": {
+  "manifesto": {
     "index": "(01)",
+    "label": "The studio",
+    "statement": "NUAJ is a textile art studio shaping fabrics into *multidimensional art.* Our vision is to stitch beauty, one piece at a time.",
+    "aside": "Our approach is to transform fabrics into layered shapes, textures and patterns. Our first work is a patchwork tapestry pieced together from the wedding attire of a couple and their families, stitching many life stories into one piece.",
+    "link": {
+      "label": "About the studio",
+      "href": "/about"
+    },
+    "question": "Where does a story begin?",
+    "note": "made by hand, always"
+  },
+  "disciplines": {
+    "index": "(02)",
     "label": "What I make",
     "items": [
       {
         "number": "01",
-        "title": "Textile design",
-        "text": "Fabrics transformed into layered shapes, textures and patterns — cut, composed and stitched into new surfaces.",
-        "image": "/images/site/disciplines/items/0/image.jpg",
-        "alt": "Cobalt lace scattered with sequins and silver thread",
+        "title": "Commissions",
+        "text": "Tapestries for display, made from fabrics that are meaningful to you — pieces that memorialize your story.",
+        "image": "/images/site/disciplines/items/2/image.jpg",
+        "alt": "Finished mosaic of cobalt lace strips over gold aso-oke",
         "link": {
-          "label": "See the work",
-          "href": "/work"
+          "label": "Start a commission",
+          "href": "/commission"
         }
       },
       {
@@ -122,23 +133,12 @@
           "href": "/wearables"
         },
         "note": "fashion is self-expression — it is who I am"
-      },
-      {
-        "number": "03",
-        "title": "Commissions",
-        "text": "Tapestries for display, made from fabrics that are meaningful to you — pieces that memorialize your story.",
-        "image": "/images/site/disciplines/items/2/image.jpg",
-        "alt": "Finished mosaic of cobalt lace strips over gold aso-oke",
-        "link": {
-          "label": "Start a commission",
-          "href": "/commission"
-        }
       }
     ],
     "question": "What can cloth become?"
   },
   "process": {
-    "index": "(02)",
+    "index": "(01)",
     "label": "Process",
     "title": [
       "From cloth",

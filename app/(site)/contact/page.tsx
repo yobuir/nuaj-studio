@@ -44,7 +44,7 @@ export default function ContactPage() {
         <div className={styles.intro}>
           <SectionHead index="(Contact)" label={contact.label} question={contact.question} />
           <RevealText as="h1" lines={[contact.title.join(" ")]} play="intro" className={styles.title} />
-          <p>{contact.intro}</p>
+          {contact.intro ? <p>{contact.intro}</p> : null}
         </div>
 
         <div className={styles.formWrap}>

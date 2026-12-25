@@ -69,13 +69,10 @@ export default function HeroWeave({ content, slides }: { content: HeroContent; s
     <section ref={rootRef} id="top" className={styles.hero} data-header="light" aria-label="Introduction">
       <div className={styles.copy}>
         <RevealText as="h1" lines={content.headline} play="intro" className={styles.title} />
-        <p className={styles.intro} data-fade>
-          {content.intro}
-        </p>
         <div className={styles.actions} data-fade>
           <Button href={content.primaryCta.href}>{content.primaryCta.label}</Button>
           <SmartLink href={content.secondaryCta.href} className={styles.textLink}>
-            {content.secondaryCta.label} <span aria-hidden="true">↓</span>
+            {content.secondaryCta.label} <span aria-hidden="true">→</span>
           </SmartLink>
         </div>
       </div>

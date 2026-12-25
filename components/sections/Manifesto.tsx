@@ -7,7 +7,7 @@
  * thread stitches through the
  * lines, passing OVER some letters and UNDER others.
  *
- * Text: content/works.json → "manifesto" (shown on /work). Words wrapped in *asterisks*
+ * Text: content/site.json → "manifesto". Words wrapped in *asterisks*
  * are set in italic cobalt.
  */
 import { useEffect, useRef } from "react";

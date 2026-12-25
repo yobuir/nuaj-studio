@@ -21,7 +21,9 @@
   padding-bottom: var(--sp-5);
 }
 .name {
-  font-size: clamp(3.6rem, 11vw, 13rem);
+  /* sized so "Onuaja Onyenezi" stays on one line, clear of the portrait */
+  font-size: clamp(min(3.4rem, 13.2vw), 8.4vw, 11rem);
+  white-space: nowrap;
   line-height: 0.86;
   font-weight: 300;
   letter-spacing: -0.04em;

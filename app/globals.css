@@ -163,13 +163,11 @@ html.is-preloading {
 
 /* Graph paper / loom grid underlay: fine 24px grid + stronger 120px grid */
 .graph {
-  --grid-c: rgb(21 22 28 / 0.07);
-  --grid-c2: rgb(21 22 28 / 0.12);
   background-image:
-    linear-gradient(var(--grid-c2) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-c2) 1px, transparent 1px),
-    linear-gradient(var(--grid-c) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-c) 1px, transparent 1px);
+    linear-gradient(var(--c-grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid-strong) 1px, transparent 1px),
+    linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
 }
 

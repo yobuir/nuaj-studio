@@ -4,12 +4,12 @@
     "description": "Get in touch with Nuaj Studio — questions about textile art, wearables, press or collaborations. For a custom piece, start a commission."
   },
   "label": "Contact",
-  "question": "Where does a conversation begin?",
+  "question": "",
   "title": [
     "Say",
     "hello"
   ],
-  "intro": "Questions about a piece, wearables, press or a collaboration — I'd love to hear from you.",
+  "intro": "",
   "commission": {
     "text": "Thinking about a custom piece for your space?",
     "link": {

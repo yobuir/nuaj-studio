@@ -51,7 +51,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(40% 45% at 86% 40%, rgb(15 23 54 / 0.4), transparent),
+    radial-gradient(55% 50% at 50% 50%, rgb(15 23 54 / 0.5), transparent),
     linear-gradient(to top, rgb(15 23 54 / 0.66), transparent 60%),
     linear-gradient(to bottom, rgb(15 23 54 / 0.45), transparent 18%),
     rgb(15 23 54 / 0.14);
@@ -95,10 +95,12 @@
   z-index: 2;
   height: 100%;
   padding: calc(var(--header-h) + var(--sp-6)) var(--gutter) var(--sp-7);
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: auto 1fr auto;
-  column-gap: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-7);
+  text-align: center;
   pointer-events: none;
   text-shadow: 0 1px 14px rgb(15 23 54 / 0.55);
 }
@@ -108,39 +110,21 @@
 }
 
 .title {
-  grid-column: 1 / span 9;
-  grid-row: 3;
-  align-self: end;
   font-size: var(--fs-mega);
   line-height: 0.88;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-weight: 300;
   letter-spacing: -0.035em;
 }
-/* Indent the middle line — a little editorial asymmetry */
-.title > span:nth-child(2) {
-  padding-left: 0.9em;
-}
 .title > span:nth-child(3) {
   font-style: italic;
 }
 
-.aside {
-  grid-column: 10 / span 3;
-  grid-row: 2;
-  align-self: center;
-  display: grid;
-  gap: var(--sp-5);
-}
-.intro {
-  font-size: var(--fs-lead);
-  line-height: 1.45;
-  max-width: 30ch;
-}
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--sp-5);
 }
 .actions > :first-child {
@@ -204,74 +188,15 @@
   color: var(--c-ink-soft);
 }
 
-/* ---------------- Scroll cue ---------------- */
-.cue {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: var(--sp-5);
-  display: grid;
-  justify-items: center;
-  gap: 0.6rem;
-  translate: -50% 0;
-  opacity: 0;
-}
-.cueThread {
-  width: 1px;
-  height: 3.2rem;
-  background: currentColor;
-  transform-origin: top;
-  animation: cue 2.4s var(--ease-weave) infinite;
-}
-@keyframes cue {
-  0% { transform: scaleY(0); transform-origin: top; }
-  45% { transform: scaleY(1); transform-origin: top; }
-  55% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
-}
-
-/* ---------------- Tablet ---------------- */
-@media (max-width: 1100px) {
-  .title {
-    grid-column: 1 / -1;
-  }
-  .aside {
-    grid-column: 7 / -1;
-    grid-row: 2;
-    align-self: start;
-    margin-top: 12vh;
-  }
-}
-
 /* ---------------- Mobile: redesigned, not just stacked ---------------- */
 @media (max-width: 767px) {
   .hero {
     height: 190svh;
   }
-  .content {
-    grid-template-rows: auto 1fr auto auto;
-    row-gap: var(--sp-6);
-    padding-bottom: calc(var(--sp-7) + 2rem);
-  }
   .title {
-    grid-row: 3;
-    font-size: clamp(3.4rem, 17vw, 6rem);
-  }
-  .title > span:nth-child(2) {
-    padding-left: 0.5em;
-  }
-  .aside {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    margin: 0;
-  }
-  .intro {
-    font-size: 1rem;
+    font-size: clamp(3.2rem, 16vw, 6rem);
   }
   .label {
     display: none; /* the label shows up in the Work section on mobile */
-  }
-  .cue {
-    display: none;
   }
 }

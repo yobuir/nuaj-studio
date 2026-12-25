@@ -2,6 +2,7 @@
   "title": "The Mosaic of Our Story",
   "order": 10,
   "placeholder": false,
+  "showProcess": true,
   "category": "Commission",
   "year": "2025",
   "kind": "Mixed media textile art",

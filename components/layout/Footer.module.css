@@ -125,3 +125,10 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Phones: the contact column takes the full width so the email stays on one line */
+@media (max-width: 600px) {
+  .cols > :last-child {
+    grid-column: 1 / -1;
+  }
+}

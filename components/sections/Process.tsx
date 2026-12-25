@@ -7,6 +7,7 @@
  * changes shape step by step (see lib/canvas/ProcessField.ts) and the
  * matching step text lights up beside a vertical thread that fills.
  *
+ * Shown on project pages (/work/[slug]) that have "showProcess" on.
  * Content: content/site.json → "process".
  */
 import { useEffect, useRef, useState } from "react";

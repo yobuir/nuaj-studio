@@ -6,7 +6,7 @@
  * Layers (bottom → top):
  *   1. Poster photo (next/image, loads first — fast LCP, also the fallback)
  *   2. WebGL cloth canvas (fades in over the poster when ready)
- *   3. Text: headline, intro + buttons, the "sewn label" card
+ *   3. Text: centred headline + buttons, the "sewn label" card
  *
  * Scroll: the section is taller than the screen; its inner frame sticks
  * while you scroll, and the cloth ROLLS UP from the bottom like a blind,
@@ -22,6 +22,7 @@ import { useEffect, useRef, useState } from "react";
 import { getImageProps } from "next/image";
 import RevealText from "@/components/ui/RevealText";
 import Button from "@/components/ui/Button";
+import SmartLink from "@/components/ui/SmartLink";
 import Logo from "@/components/ui/Logo";
 import { gsap, ScrollTrigger, EASE } from "@/lib/animations/gsap";
 import { isTouchDevice, onIntro, prefersReducedMotion } from "@/lib/animations/motion";
@@ -32,7 +33,6 @@ import styles from "./Hero.module.css";
 type Link = { label: string; href: string };
 export type HeroContent = {
   headline: string[];
-  intro: string;
   primaryCta: Link;
   secondaryCta: Link;
   image: { desktop: string; mobile: string; textureDesktop: string; textureMobile: string; alt: string };
@@ -97,14 +97,12 @@ export default function Hero({ content }: { content: HeroContent }) {
     const el = frameRef.current!;
     const items = el.querySelectorAll("[data-hero-fade]");
     const label = el.querySelector("[data-hero-label]");
-    const cue = el.querySelector("[data-hero-cue]");
     const reduced = prefersReducedMotion();
 
     return onIntro(() => {
       const tl = gsap.timeline({ delay: 0.5 });
       tl.to(items, { opacity: 1, y: 0, duration: reduced ? 0.6 : 1.1, stagger: 0.08, ease: EASE.arrive })
-        .to(label, { clipPath: "inset(0% 0% 0% 0%)", rotate: -3, duration: 1.1, ease: EASE.weave }, 0.25)
-        .to(cue, { opacity: 1, duration: 0.8 }, 0.6);
+        .to(label, { clipPath: "inset(0% 0% 0% 0%)", rotate: -3, duration: 1.1, ease: EASE.weave }, 0.25);
     });
   }, []);
 
@@ -182,19 +180,14 @@ export default function Hero({ content }: { content: HeroContent }) {
         <div className={styles.content} data-hero-content>
           <RevealText as="h1" lines={content.headline} play="intro" className={styles.title} />
 
-          <div className={styles.aside}>
-            <p className={styles.intro} data-hero-fade>
-              {content.intro}
-            </p>
-            <div className={styles.actions} data-hero-fade>
-              <Button href={content.primaryCta.href} variant="light">
-                {content.primaryCta.label}
-              </Button>
-              <a href={content.secondaryCta.href} className={styles.textLink}>
-                {content.secondaryCta.label}
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
+          <div className={styles.actions} data-hero-fade>
+            <Button href={content.primaryCta.href} variant="light">
+              {content.primaryCta.label}
+            </Button>
+            <SmartLink href={content.secondaryCta.href} className={styles.textLink}>
+              {content.secondaryCta.label}
+              <span aria-hidden="true">→</span>
+            </SmartLink>
           </div>
         </div>
 
@@ -211,11 +204,6 @@ export default function Hero({ content }: { content: HeroContent }) {
             </span>
           ))}
         </a>
-
-        <div className={`${styles.cue} caps`} data-hero-cue aria-hidden="true">
-          <span>Scroll</span>
-          <span className={styles.cueThread} />
-        </div>
 
       </div>
     </section>

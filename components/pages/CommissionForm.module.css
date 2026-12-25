@@ -10,6 +10,10 @@
 .title {
   font-size: var(--fs-h2);
 }
+/* Contact page: quieter than the "Say hello" heading */
+.titleSmall {
+  font-size: var(--fs-h3);
+}
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -117,7 +117,7 @@ export default function HeroPatchwork({ content, images }: { content: HeroConten
           <div className={styles.actions} data-fade>
             <Button href={content.primaryCta.href}>{content.primaryCta.label}</Button>
             <SmartLink href={content.secondaryCta.href} className={styles.textLink}>
-              {content.secondaryCta.label} <span aria-hidden="true">↓</span>
+              {content.secondaryCta.label} <span aria-hidden="true">→</span>
             </SmartLink>
           </div>
         </div>
@@ -138,9 +138,6 @@ export default function HeroPatchwork({ content, images }: { content: HeroConten
           />
         ))}
       </div>
-      <p className={`${styles.intro} caps`} data-fade>
-        {content.intro}
-      </p>
     </section>
   );
 }

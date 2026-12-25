@@ -73,6 +73,7 @@ export default config({
         title: fields.slug({ name: { label: "Title" }, slug: { label: "Web address", description: "Used in the link: /work/your-web-address" } }),
         order: fields.integer({ label: "Order", description: "Lower numbers appear first (10, 20, 30…).", defaultValue: 100 }),
         placeholder: fields.checkbox({ label: "Placeholder / draft", description: "Hidden from the live site when “Show placeholders” is off in Site settings." }),
+        showProcess: fields.checkbox({ label: "Show “From cloth to story”", description: "The scrolling Gather, Cut, Compose, Stitch animation. It shows The Mosaic of Our Story, so leave it off for other pieces." }),
         category: fields.select({
           label: "Category",
           options: [
@@ -165,7 +166,6 @@ export default config({
               defaultValue: "cloth",
             }),
             headline: lines("Headline"),
-            intro: longText("Introduction"),
             primaryCta: link("Main button"),
             secondaryCta: link("Second link"),
             image: fields.object(
@@ -190,6 +190,16 @@ export default config({
             ),
           },
           { label: "Homepage — hero" },
+        ),
+        manifesto: fields.object(
+          {
+            ...head(),
+            statement: longText("Statement", "Wrap words in *asterisks* to set them in blue italics."),
+            aside: longText("Paragraph"),
+            note: text("Handwritten note (optional)"),
+            link: link("Link"),
+          },
+          { label: "Homepage — studio statement" },
         ),
         disciplines: fields.object(
           {
@@ -220,7 +230,7 @@ export default config({
               { label: "Steps", itemLabel: (p) => p.fields.title.value },
             ),
           },
-          { label: "Homepage — process" },
+          { label: "Project page — process (From cloth to story)" },
         ),
         commission: fields.object({ title: text("Line"), cta: link("Button") }, { label: "Homepage — commission section" }),
         footer: fields.object(
@@ -387,16 +397,6 @@ export default config({
             caption: text("Caption"),
           },
           { label: "Project pages — Cut, compose, stitch" },
-        ),
-        manifesto: fields.object(
-          {
-            ...head(),
-            statement: longText("Statement", "Wrap words in *asterisks* to set them in blue italics."),
-            aside: longText("Paragraph"),
-            note: text("Handwritten note (optional)"),
-            link: link("Link"),
-          },
-          { label: "The studio statement" },
         ),
       },
     }),

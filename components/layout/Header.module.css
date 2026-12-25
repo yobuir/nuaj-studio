@@ -1,5 +1,6 @@
 .header {
   --fg: var(--c-ivory);
+  --bar: var(--c-night);
   position: fixed;
   inset: 0 0 auto 0;
   z-index: var(--z-header);
@@ -9,13 +10,24 @@
   grid-template-columns: auto 1fr;
   align-items: center;
   color: var(--fg);
-  transition: color var(--dur) var(--ease-weave);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 .header[data-tone="light"] {
   --fg: var(--c-ink);
+  --bar: var(--c-ivory);
+}
+/* Clear at the very top of a page, solid once you scroll,
+   so page text never shows through the logo and links */
+.header[data-scrolled] {
+  background-color: var(--bar);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 14%, transparent);
 }
 
 .brand {
+  justify-self: start;
   display: flex;
   align-items: center;
   gap: clamp(0.9rem, 1.6vw, 1.6rem);
@@ -33,10 +45,6 @@
 
 .tagline {
   line-height: 1.3;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-.header[data-scrolled] .tagline {
-  opacity: 0;
 }
 
 .nav {

@@ -97,15 +97,6 @@
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
 }
 
-.intro {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: var(--sp-4);
-  color: rgb(242 238 230 / 0.8);
-  text-align: center;
-  letter-spacing: 0.12em;
-}
 :global(html.js) .hero [data-fade] {
   opacity: 0;
   transform: translateY(20px);
@@ -124,8 +115,5 @@
   }
   .patch:nth-child(n + 14) {
     display: none; /* 12 fabric patches fill the 3×6 grid around the text */
-  }
-  .intro {
-    display: none;
   }
 }

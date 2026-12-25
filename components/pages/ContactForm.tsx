@@ -79,7 +79,7 @@ export default function ContactForm({ copy, email }: { copy: Copy; email: string
 
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate>
-      <h2 className={styles.title}>{copy.title}</h2>
+      <h2 className={`${styles.title} ${styles.titleSmall}`}>{copy.title}</h2>
 
       <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor="m-website">Website</label>

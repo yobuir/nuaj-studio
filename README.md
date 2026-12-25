@@ -69,7 +69,7 @@ All text, images and projects are edited in a visual editor at
 |---|---|---|
 | **Projects** | each piece: cover, facts, story chapters, gallery | `content/projects/<slug>.json` |
 | **About / Commission / Wearables / Contact page** | each page's texts and images | `content/<page>.json` |
-| **Work page** | page headings, "Cut, compose, stitch", studio statement, homepage section title | `content/works.json` |
+| **Work page** | page headings, "Cut, compose, stitch", homepage section title | `content/works.json` |
 | **Site settings & homepage** | studio details, SEO, menu, every homepage section, footer | `content/site.json` |
 
 Images uploaded in the editor are saved under `public/images/<page>/…` or
@@ -144,8 +144,8 @@ much scrolling the roll-up takes.
 |---|---|---|---|
 | 1 | Preloader | `components/layout/Preloader.tsx` | — |
 | 2 | Hero (WebGL cloth) | `sections/Hero.tsx` | `site.json → hero` |
-| 3 | Disciplines (horizontal, woven images) | `sections/Disciplines.tsx` | `site.json → disciplines` |
-| 4 | Process (Gather → Cut → Compose → Stitch) | `sections/Process.tsx` | `site.json → process` |
+| 3 | Studio statement | `sections/Manifesto.tsx` | `site.json → manifesto` (`*words*` = italic cobalt) |
+| 4 | Disciplines (horizontal, woven images) | `sections/Disciplines.tsx` | `site.json → disciplines` |
 | 5 | Selected work | `sections/Works.tsx` | `works.json` |
 | 6 | Commission CTA | `sections/Commission.tsx` | `site.json → commission` |
 | 7 | Footer | `components/layout/Footer.tsx` | `site.json → footer, brand` |
@@ -159,8 +159,8 @@ fields: delete a note to remove it.
 | URL | File | Content |
 |---|---|---|
 | `/` | `app/page.tsx` | `site.json`, `works.json` |
-| `/work` | `app/work/page.tsx` | `works.json` (`page`, `manifesto`: `*words*` = italic cobalt) |
-| `/work/[slug]` | `app/work/[slug]/page.tsx` | `content/projects/<slug>.json` + `works.json → movements` ("Cut, compose, stitch") |
+| `/work` | `app/work/page.tsx` | `works.json` (`page`) |
+| `/work/[slug]` | `app/work/[slug]/page.tsx` | `content/projects/<slug>.json` + `works.json → movements` ("Cut, compose, stitch") + `site.json → process` ("From cloth to story", when the project's `showProcess` is on) |
 | `/commission` | `app/commission/page.tsx` | `commission.json` |
 | `/wearables` | `app/wearables/page.tsx` | `wearables.json` |
 | `/about` | `app/about/page.tsx` | `about.json` |
@@ -288,7 +288,7 @@ What's in place:
 ### Before launch
 1. **Set the real domain** in `content/site.json → seo.siteUrl` (or the
    `NEXT_PUBLIC_SITE_URL` env var). Canonical, sitemap, OG and JSON-LD URLs use it.
-2. Replace `brand.email`, and add LinkedIn to the social links when ready. Real profile URLs are added
+2. Add LinkedIn to the social links when ready. Real profile URLs are added
    to the JSON-LD `sameAs` list automatically.
 3. Write real alt text for every project.
 4. Add a Google Search Console verification code in `seo.googleSiteVerification`,

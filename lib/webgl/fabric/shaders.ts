@@ -169,8 +169,8 @@ void main() {
   col *= 0.86;
   col *= mix(0.42, 1.0, smoothstep(0.02, 0.62, vUv.y));
   col *= mix(0.55, 1.0, smoothstep(0.98, 0.82, vUv.y));
-  // a soft dark pool behind the intro text on the right
-  col *= 1.0 - 0.38 * smoothstep(0.42, 0.0, distance(vUv, vec2(0.86, 0.6)));
+  // a soft dark pool behind the centred headline
+  col *= 1.0 - 0.45 * smoothstep(0.5, 0.0, distance(vUv, vec2(0.5, 0.5)));
 
   // Shadow where the cloth starts curling into the roll
   col *= mix(1.0, 0.7, vCurl);
